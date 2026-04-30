@@ -43,27 +43,29 @@ header a:hover { text-decoration: underline; }
 
 <p>First, connect to the internet. Then, install the prerequisite packages:</p>
 
-<p>sudo apt-get install libpci-dev vim</p>
+<pre class="code">sudo apt-get install libpci-dev vim</pre>
 
 <p>Next, grab the smictrl sources from Github. smictrl is a user-space tool to read and write the SMI status register.</p>
 
-<p>git clone&nbsp;https://github.com/zultron/smictrl.git</p>
+<pre class="code">git clone https://github.com/zultron/smictrl.git</pre>
 
 <p>Build the tool:</p>
 
-<p>cd smictrl make</p>
+<pre class="code">cd smictrl
+make</pre>
 
 <p>Copy it:</p>
 
-<p>sudo cp smictrl /usr/local/bin</p>
+<pre class="code">sudo cp smictrl /usr/local/bin</pre>
 
-<p>Make it start at startup</p>
+<p>Make it start at startup:</p>
 
-<p>sudo vim /etc/rc.local</p>
+<pre class="code">sudo vim /etc/rc.local</pre>
 
 <p>and add</p>
 
-<p>/usr/local/bin/smictrl -s 0 /usr/local/bin/smictrl -c 0x01</p>
+<pre class="code">/usr/local/bin/smictrl -s 0
+/usr/local/bin/smictrl -c 0x01</pre>
 
 <p>before the 'exit 0' line.</p>
 
