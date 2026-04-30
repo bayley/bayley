@@ -38,5 +38,41 @@ header a:hover { text-decoration: underline; }
 <p class="date">Friday, December 28, 2012</p>
 
 <p>Yes, its live at last. You can find it&nbsp;<a href="http://www.kickstarter.com/projects/onetesla/onetesla-a-diy-singing-tesla-coil" target="_blank">here</a>. Let the coiling begin!</p>
+
+<p>oneTesla is&nbsp;a small DRSSTC with the entire driver (tank cap, voltage doubler, bridge, and logic) all on one PCB.<br>
+Tech specs:</p>
+
+<ul>
+<li>Inverter: half-bridge of FGH40N60SMDF IGBT's</li>
+<li>Tank capacitor: CDE940C30S68K-F, 0.068 uF@3KV</li>
+<li>Primary: 4.5 turns of 14 AWG on a 3.5" PVC former</li>
+<li>Secondary: 2.5x7", 36 AWG with a 2x7" topload. Resonant frequency is ~320KHz</li>
+</ul>
+
+<p><a href="images/ntesla_full.jpg"><img class="bordered" src="images/ntesla.jpg"></a></p>
+<p class="caption">200Apk, 270V bus, 40 uS ON@200BPS, 60VA out of the wall. Sparks are ~6" long</p>
+
+<p>The interrupter lives in a separate box, and is coupled into the driver with coaxial cable. This works OK, though there are still some noise issues that cause the pulsewidth to fluctuate.</p>
+
+<p>Schematic:</p>
+
+<a href="images/ntesla-sch_full.png"><img class="bordered" src="images/ntesla-sch.png"></a>
+
+<p>Get the Eagle board files&nbsp;[<a href="http://web.mit.edu/bayleyw/www/eagleandspice/nTesla.zip" target="_blank">here</a>]&nbsp;if you want to make one...its not quite perfectly reliable yet (in particular, it probably needs a optoisolated interrupter), but it does 6 or 7 inches at 100W fine.<br>
+If you're incredibly lazy, the DigiKey order for the most of the components (not the 40N60's), is [<a href="http://web.mit.edu/bayleyw/www/notes/oneteslaorder.txt" target="_blank">here</a>]</p>
+
+<p>Random photos:</p>
+
+<p><a href="images/board-ready-to-etch_full.jpg"><img class="bordered" src="images/board-ready-to-etch.jpg"></a></p>
+<p class="caption">Board ready to etch</p>
+
+<p><a href="images/primary-current_full.jpg"><img class="bordered" src="images/primary-current.jpg"></a></p>
+<p class="caption">Primary current</p>
+
+<p><a href="images/assembled-board_full.jpg"><img class="bordered" src="images/assembled-board.jpg"></a></p>
+<p class="caption">Assembled board</p>
+
+<p><a href="images/blindingly-bright-blue-lights_full.jpg"><img class="bordered" src="images/blindingly-bright-blue-lights.jpg"></a></p>
+<p class="caption">Blindingly bright blue lights</p>
 </body>
 </html>

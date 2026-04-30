@@ -23,8 +23,9 @@ img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height
 a { color: #3d85c6; text-decoration: none; }
 a:hover { text-decoration: underline; }
 .code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
-table { margin: 1em auto; }
-td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+table { margin: 1em auto; border-collapse: collapse; }
+th, td { border: 1px solid #000; padding: 4px 8px; text-align: left; }
+th { background: #f0f0f0; font-weight: bold; }
 
 header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
 header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
@@ -51,29 +52,55 @@ header a:hover { text-decoration: underline; }
 
 <p>Layout is a little less straightforward. The following daughtercard works, but has about 1 LSB worth of noise:</p>
 
-<p><a href="images/ecu_full.png"><img class="bordered" src="images/ecu.png"></a>
-Board </a>&nbsp;||&nbsp;<a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZMVZVblFyMTA3QXM" target="_blank">Schematic</a></p>
+<a href="images/ad2s1200layout_full.png"><img class="bordered" src="images/ad2s1200layout.png"></a>
+<p class="caption"><a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZamUtV1ZJZS1uMFU" target="_blank">Board</a> || <a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZMVZVblFyMTA3QXM" target="_blank">Schematic</a></p>
 
 <p>I could probably do better, but who needs 12 bits of position accuracy anyway?</p>
 
 <p>The actual interface board for the Prius module remains largely unchanged in design from last year, the only changes being it uses the Morpho headers and is all surface mount, because hell if I'm using sockets in a combat robot.</p>
 
-<a href="images/ecu_full.png"><img class="bordered" src="images/ecu.png" alt=""></a>
+<a href="images/ecu_full.png"><img class="bordered" src="images/ecu.png"></a>
 
-<p><a href="images/ecu_schematic_full.png"><img class="bordered" src="images/ecu_schematic.png" alt=""></a>
-Board </a>|| <a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZdkVMZW80VFVMQ3M" target="_blank">Schematic</a></p>
+<a href="images/ecu_schematic_full.png"><img class="bordered" src="images/ecu_schematic.png"></a>
+<p class="caption"><a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZZHZVVjZFX0lrOGc" target="_blank">Board</a> || <a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZdkVMZW80VFVMQ3M" target="_blank">Schematic</a></p>
 
-<p><b>New this year! </b>Prius inverter pinouts</p>
+<p><b>New this year!</b> Prius inverter pinouts</p>
 
-<p><b>Pin #<o:p></o:p></b> <b>Name<o:p></o:p></b> <b>Description<o:p></o:p></b> <b>Notes<o:p></o:p></b> 1<o:p></o:p> IGCT<o:p></o:p> Gate drive power in<o:p></o:p> Reverse-protected, ~9-16V<o:p></o:p> 2<o:p></o:p> GIVB<o:p></o:p> Small inverter, current sense V<o:p></o:p> Redundant with GIVA<o:p></o:p> 3<o:p></o:p> GIVA<o:p></o:p> Small inverter, current sense V<o:p></o:p> 50mV/A, zero-centered, isolated<o:p></o:p> 4<o:p></o:p> GIWB<o:p></o:p> Small inverter, current sense W<o:p></o:p> Redundant with GIWA<o:p></o:p> 5<o:p></o:p> GIWA<o:p></o:p> Small inverter, current sense W<o:p></o:p> 50mV/A, zero-centered, isolated<o:p></o:p> 6<o:p></o:p> GWU<o:p></o:p> Small inverter, phase input W<o:p></o:p> Inverting, 12V logic, isolated; no float<o:p></o:p> 7<o:p></o:p> GVU<o:p></o:p> Small inverter, phase input V<o:p></o:p> See above<o:p></o:p> 8<o:p></o:p> GUU<o:p></o:p> Small inverter, phase input U<o:p></o:p> See above<o:p></o:p> 9<o:p></o:p> GIVT<o:p></o:p> Small inverter temperature<o:p></o:p> Unknown behavior, probably ratiometric<o:p></o:p> 10<o:p></o:p> GFIV<o:p></o:p> Small inverter fault indicator<o:p></o:p> Probably open-collector<o:p></o:p> 11<o:p></o:p> GSDN<o:p></o:p> Small inverter ENABLE<o:p></o:p> 12V logic, setting low floats all phases<o:p></o:p> 12<o:p></o:p> MIVT<o:p></o:p> Large inverter temperature<o:p></o:p> Unknown behavior, probably ratiometric<o:p></o:p> 13<o:p></o:p> MFIV<o:p></o:p> Large inverter fault indicator<o:p></o:p> Probably open-collector<o:p></o:p> 14<o:p></o:p> MSDN<o:p></o:p> Large inverter ENABLE<o:p></o:p> 12V logic, setting low floats all phases<o:p></o:p> 15<o:p></o:p> GINV<o:p></o:p> Gate drive power GND<o:p></o:p> Isolated<o:p></o:p> 16<o:p></o:p> MIWA<o:p></o:p> Large inverter, current sense W<o:p></o:p> 25mV/A, zero-centered, isolated<o:p></o:p> 17<o:p></o:p> MIWB<o:p></o:p> Large inverter, current sense W<o:p></o:p> Redundant with MIWA<o:p></o:p> 18<o:p></o:p> MIVA<o:p></o:p> Large inverter, current sense V<o:p></o:p> 25mV/A, zero-centered, isolated<o:p></o:p> 19<o:p></o:p> MIVB<o:p></o:p> Large inverter, current sense V<o:p></o:p> Redundant with MIVA<o:p></o:p> 20<o:p></o:p> NC<o:p></o:p> No connection<o:p></o:p> </p>
+<table>
+<thead><tr><th>Pin #</th><th>Name</th><th>Description</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>IGCT</td><td>Gate drive power in</td><td>Reverse-protected, ~9-16V</td></tr>
+<tr><td>2</td><td>GIVB</td><td>Small inverter, current sense V</td><td>Redundant with GIVA</td></tr>
+<tr><td>3</td><td>GIVA</td><td>Small inverter, current sense V</td><td>50mV/A, zero-centered, isolated</td></tr>
+<tr><td>4</td><td>GIWB</td><td>Small inverter, current sense W</td><td>Redundant with GIWA</td></tr>
+<tr><td>5</td><td>GIWA</td><td>Small inverter, current sense W</td><td>50mV/A, zero-centered, isolated</td></tr>
+<tr><td>6</td><td>GWU</td><td>Small inverter, phase input W</td><td>Inverting, 12V logic, isolated; no float</td></tr>
+<tr><td>7</td><td>GVU</td><td>Small inverter, phase input V</td><td>See above</td></tr>
+<tr><td>8</td><td>GUU</td><td>Small inverter, phase input U</td><td>See above</td></tr>
+<tr><td>9</td><td>GIVT</td><td>Small inverter temperature</td><td>Unknown behavior, probably ratiometric</td></tr>
+<tr><td>10</td><td>GFIV</td><td>Small inverter fault indicator</td><td>Probably open-collector</td></tr>
+<tr><td>11</td><td>GSDN</td><td>Small inverter ENABLE</td><td>12V logic, setting low floats all phases</td></tr>
+<tr><td>12</td><td>MIVT</td><td>Large inverter temperature</td><td>Unknown behavior, probably ratiometric</td></tr>
+<tr><td>13</td><td>MFIV</td><td>Large inverter fault indicator</td><td>Probably open-collector</td></tr>
+<tr><td>14</td><td>MSDN</td><td>Large inverter ENABLE</td><td>12V logic, setting low floats all phases</td></tr>
+<tr><td>15</td><td>GINV</td><td>Gate drive power GND</td><td>Isolated</td></tr>
+<tr><td>16</td><td>MIWA</td><td>Large inverter, current sense W</td><td>25mV/A, zero-centered, isolated</td></tr>
+<tr><td>17</td><td>MIWB</td><td>Large inverter, current sense W</td><td>Redundant with MIWA</td></tr>
+<tr><td>18</td><td>MIVA</td><td>Large inverter, current sense V</td><td>25mV/A, zero-centered, isolated</td></tr>
+<tr><td>19</td><td>MIVB</td><td>Large inverter, current sense V</td><td>Redundant with MIVA</td></tr>
+<tr><td>20</td><td>NC</td><td>No connection</td><td></td></tr>
+<tr><td>21</td><td>NC</td><td>No connection</td><td></td></tr>
+<tr><td>22</td><td>NC</td><td>No connection</td><td></td></tr>
+<tr><td>23</td><td>MWU</td><td>Large inverter, phase input U</td><td>Inverting, 12V logic, isolated; no float</td></tr>
+<tr><td>24</td><td>MWV</td><td>Large inverter, phase input V</td><td>See above</td></tr>
+<tr><td>25</td><td>MWW</td><td>Large inverter, phase input W</td><td>See above</td></tr>
+<tr><td>26</td><td>VH</td><td>Bus voltage</td><td>Ratio not yet determined</td></tr>
+<tr><td>27</td><td>OVH</td><td>Inverter overvoltage</td><td>Probably open-collector</td></tr>
+<tr><td>28</td><td>GND</td><td>Chassis ground</td><td>Leave unconnected</td></tr>
+</tbody>
+</table>
 
-<p>21<o:p></o:p> NC<o:p></o:p> No connection<o:p></o:p> </p>
-
-<p>22<o:p></o:p> NC<o:p></o:p> No connection<o:p></o:p> </p>
-
-<p>23<o:p></o:p> MWU<o:p></o:p> Large inverter, phase input U<o:p></o:p> Inverting, 12V logic, isolated; no float<o:p></o:p> 24<o:p></o:p> MWV<o:p></o:p> Large inverter, phase input V<o:p></o:p> See above<o:p></o:p> 25<o:p></o:p> MWW<o:p></o:p> Large inverter, phase input W<o:p></o:p> See above<o:p></o:p> 26<o:p></o:p> VH<o:p></o:p> Bus voltage<o:p></o:p> Ratio not yet determined<o:p></o:p> 27<o:p></o:p> OVH<o:p></o:p> Inverter overvoltage<o:p></o:p> Probably open-collector<o:p></o:p> 28<o:p></o:p> GND<o:p></o:p> Chassis ground<o:p></o:p> Leave unconnected<o:p></o:p> </p>
-
-<p><o:p><b>Power stage notes: </b>Sides are probably CM400 and CM200-class IGBT's. Stock switching freqency is 5KHz; performance becomes rather poor past about 15KHz as internal delays and deadtime introduce severe distortion in synthesized waveforms. Current sensors saturate at 400 and 200A; the power module has fast overcurrent detection set somewhere around there (the entire inverter will automatically float if the phase currents are too high). Diodes are quite small in comparison to the IGBT's, and are probably not rated to full inverter current.</o:p></p>
+<p><b>Power stage notes:</b> Sides are probably CM400 and CM200-class IGBT's. Stock switching freqency is 5KHz; performance becomes rather poor past about 15KHz as internal delays and deadtime introduce severe distortion in synthesized waveforms. Current sensors saturate at 400 and 200A; the power module has fast overcurrent detection set somewhere around there (the entire inverter will automatically float if the phase currents are too high). Diodes are quite small in comparison to the IGBT's, and are probably not rated to full inverter current.</p>
 
 <p><b>Sleeker firmware</b></p>
 

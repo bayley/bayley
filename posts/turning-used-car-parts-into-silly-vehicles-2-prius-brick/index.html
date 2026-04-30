@@ -51,7 +51,7 @@ header a:hover { text-decoration: underline; }
 
 <p>The board is Arduino-shaped, but is actually meant to mount atop one of these:</p>
 
-<img class="bordered" src="images/schem.png">
+<a href="images/nucleo.jpg"><img class="bordered" src="images/nucleo.jpg"></a>
 <p>An STM32F4 Nucleo, part of ST's latest attempt to push their high-performance ARM microcontrollers and actually a pretty good one at that. The hardware pins are Arduino-compatible, and the board can be programmed via the <a href="http://developer.mbed.org/" target="_blank">Mbed</a>&nbsp;online IDE. Sure, their libraries are as slow as balls, but even with the overhead of the Mbed libraries the Nucleo still has about 10x the performance of an Arduino, not to mention all-important hardware floating-point support.</p>
 
 <p>The board should be self-evident - X5 is a throttle input, X2 is hall sensors, X1 is 12V power, X3 and X4 control the two halves of the Prius brick (remember, there are two controllers in the brick!) in parallel, and X6 is a quick-and-dirty resistor-divider based input for the current sensors.</p>

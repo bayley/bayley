@@ -22,7 +22,8 @@ img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height
 .caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
 a { color: #3d85c6; text-decoration: none; }
 a:hover { text-decoration: underline; }
-.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+pre { background: #f5f8fa; border: 1px solid #5C7B90; border-left: 6px solid #5C7B90; padding: 12px; overflow: auto; margin: 10px 0; }
+pre code { color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 1.5; }
 table { margin: 1em auto; }
 td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
 
@@ -47,39 +48,56 @@ header a:hover { text-decoration: underline; }
 
 <p>Next we needed to set up the PWMs and interrupts to get the motor turning. The following snippet of code initializes the timers to do block commutation with high-side PWM:</p>
 
-<p><textarea cols="40" name="textarea" rows="48" wrap="VIRTUAL">//8KHz TIM1_PSCRL = 0x00; TIM1_PSCRH = 0x00; TIM1_ARRH = 0x08; TIM1_ARRL = 0x00;</p>
+<pre><code>//8KHz
+TIM1_PSCRL = 0x00; TIM1_PSCRH = 0x00; TIM1_ARRH = 0x08; TIM1_ARRL = 0x00;
 
-<p>TIM1_CCR1H = 0x00; TIM1_CCR1L = 0x00;</p>
+TIM1_CCR1H = 0x00; TIM1_CCR1L = 0x00;
 
-<p>TIM1_CCR2H = 0x00; TIM1_CCR2L = 0x00;</p>
+TIM1_CCR2H = 0x00; TIM1_CCR2L = 0x00;
 
-<p>TIM1_CCR3H = 0x00; TIM1_CCR3L = 0x00;</p>
+TIM1_CCR3H = 0x00; TIM1_CCR3L = 0x00;
 
-<p>//set up break register TIM1_BKR = 0x88;</p>
+//set up break register
+TIM1_BKR = 0x88;
 
-<p>//channel 1 PWM TIM1_CCER1_CC1P = 1; TIM1_CCER1_CC1NP = 1; TIM1_CCER1_CC1E = 1; TIM1_CCER1_CC1NE = 0; TIM1_CCR1H = 0x00; TIM1_CCMR1_OC1M = 0x06;</p>
+//channel 1 PWM
+TIM1_CCER1_CC1P = 1; TIM1_CCER1_CC1NP = 1; TIM1_CCER1_CC1E = 1; TIM1_CCER1_CC1NE = 0;
+TIM1_CCR1H = 0x00; TIM1_CCMR1_OC1M = 0x06;
 
-<p>//channel 2 PWM TIM1_CCER1_CC2P = 1; TIM1_CCER1_CC2NP = 1; TIM1_CCER1_CC2E = 1; TIM1_CCER1_CC2NE = 0; TIM1_CCR2H = 0x00; TIM1_CCMR2_OC2M = 0x06;</p>
+//channel 2 PWM
+TIM1_CCER1_CC2P = 1; TIM1_CCER1_CC2NP = 1; TIM1_CCER1_CC2E = 1; TIM1_CCER1_CC2NE = 0;
+TIM1_CCR2H = 0x00; TIM1_CCMR2_OC2M = 0x06;
 
-<p>//channel 3 PWM TIM1_CCER2_CC3P = 1; TIM1_CCER2_CC3NP = 1; TIM1_CCER2_CC3E = 1; TIM1_CCER2_CC3NE = 0; TIM1_CCR3H = 0x00; TIM1_CCMR3_OC3M = 0x06;</p>
+//channel 3 PWM
+TIM1_CCER2_CC3P = 1; TIM1_CCER2_CC3NP = 1; TIM1_CCER2_CC3E = 1; TIM1_CCER2_CC3NE = 0;
+TIM1_CCR3H = 0x00; TIM1_CCMR3_OC3M = 0x06;
 
-<p>TIM1_DTR = 0x00;</p>
+TIM1_DTR = 0x00;
 
-<p>//enable timer1 TIM1_CR1_CEN = 1; </textarea></p>
+//enable timer1
+TIM1_CR1_CEN = 1;</code></pre>
 
 <p>This configures the high side PWM's to be enabled, and leaves the low side pins free for GPIO use.</p>
 
 <p>The actual commutation is done by the following function, which is called every time the hall sensors change:</p>
 
-<p><textarea cols="80" name="textarea2" rows="19" wrap="VIRTUAL">void interrupt_block(void) { unsigned char hall = (read_hall_A() << 2) + (read_hall_B() << 1) + read_hall_C();</p>
+<pre><code>void interrupt_block(void) {
+  unsigned char hall = (read_hall_A() &lt;&lt; 2) + (read_hall_B() &lt;&lt; 1) + read_hall_C();
 
-<p>unsigned char uh = ((htable[hall] & 0x04) >> 2); unsigned char vh = ((htable[hall] & 0x02) >> 1); unsigned char wh = ((htable[hall] & 0x01));</p>
+  unsigned char uh = ((htable[hall] &amp; 0x04) >> 2);
+  unsigned char vh = ((htable[hall] &amp; 0x02) >> 1);
+  unsigned char wh = ((htable[hall] &amp; 0x01));
 
-<p>unsigned char ul = ((ltable[hall] & 0x04)>> 2); unsigned char vl = ((ltable[hall] & 0x02) >> 1); unsigned char wl = ((ltable[hall] & 0x01));</p>
+  unsigned char ul = ((ltable[hall] &amp; 0x04)>> 2);
+  unsigned char vl = ((ltable[hall] &amp; 0x02) >> 1);
+  unsigned char wl = ((ltable[hall] &amp; 0x01));
 
-<p>set_U_block(uh, ul); set_V_block(vh, vl); set_W_block(wh, wl);</p>
+  set_U_block(uh, ul);
+  set_V_block(vh, vl);
+  set_W_block(wh, wl);
 
-<p>motor->last_hall = hall; } </textarea></p>
+  motor->last_hall = hall;
+}</code></pre>
 
 <p>htable[] and ltable[] are lookup tables for the states of the high and low side FETs in each phase.</p>
 
@@ -87,23 +105,34 @@ header a:hover { text-decoration: underline; }
 
 <p>We added a current loop, which ran in a main() to avoid conflicting with commutation:</p>
 
-<p><textarea cols="80" name="textarea2" rows="31" wrap="VIRTUAL">while(1) {</p>
+<pre><code>while(1) {
+  read_adcs();
 
-<p>read_adcs();</p>
+  tmp = motor->throttle * (long) (CURRENT_MAX);
+  unsigned int setpoint = (int) (tmp >> 8);
 
-<p>tmp = motor->throttle * (long) (CURRENT_MAX); unsigned int setpoint = (int) (tmp >> 8);</p>
+  int error = setpoint - motor->current;
 
-<p>int error = setpoint - motor->current;</p>
+  long Inext = I + error;
+  tmp = KP * error + KI * I / KI_S + KD * (last_current - motor->current);
 
-<p>long Inext = I + error; tmp = KP * error + KI * I / KI_S + KD * (last_current - motor->current);</p>
+  if (tmp < 0) {
+    tmp = 0;
+  } else if (tmp > (long) 245 * 256) {
+    tmp = (long) 245 * 256;
+  } else {
+    I = Inext;
+  }
 
-<p>if (tmp < 0) { tmp = 0; } else if (tmp > (long) 245 * 256) { tmp = (long) 245 * 256; } else { I = Inext; }</p>
+  motor->dtc_all = tmp >> 8;
 
-<p>motor->dtc_all = tmp >> 8;</p>
+  set_U_dtc(motor->dtc_all);
+  set_V_dtc(motor->dtc_all);
+  set_W_dtc(motor->dtc_all);
 
-<p>set_U_dtc(motor->dtc_all); set_V_dtc(motor->dtc_all); set_W_dtc(motor->dtc_all);</p>
-
-<p>last_current = motor->current; last_turning = turning; } </textarea></p>
+  last_current = motor->current;
+  last_turning = turning;
+}</code></pre>
 
 <p>After dealing with a bunch of minor-but-deadly bugs with the current loop (and in the process killing a couple dozen transistors), the motor seemed to more or less turn smoothly.</p>
 
