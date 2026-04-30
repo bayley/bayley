@@ -59,9 +59,15 @@ header a:hover { text-decoration: underline; }
 
 <p>The trickiest part of using this camera is lighting. At 500FPS, the camera is constrained to shutter speeds of 1/500 or faster. Furthermore, the 2005-era CMOS sensor it uses doesn't have the greatest sensitivity, and there is no option to turn up the sensor gain. Initial tests with room lighting proved to be a dismal failure. I switched to a 300W halogen bulb, which at least gave usable results:</p>
 
-<div class="video-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/Df5Dgm4J0Y4?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<video controls width="640" style="display:block; margin:1em auto;">
+  <source src="../../videos/Df5Dgm4J0Y4.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
-<div class="video-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/Xon2hXdmdIg?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<video controls width="640" style="display:block; margin:1em auto;">
+  <source src="../../videos/Xon2hXdmdIg.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 <p>Sadly, the sensor really wants high color-temperature (bluer) lighting, so there was no way to make the image look decent with a halogen. Fortunately, the home hydroponics market has spawned a bunch of semi-legit <a href="http://www.amazon.com/Apollo-Horticulture-GLK400GW19-Digital-Dimmable/dp/B004YXDHX6/ref=sr_1_11?ie=UTF8&amp;qid=1375839260&amp;sr=8-11&amp;keywords=metal+halide+light" target="_blank">electronic metal halide ballasts.</a> These are functionally equivalent to what the film industry calls "HMI" lights, and are good for around 25000 lumens at a color temperature of 5000K.</p>
 
@@ -72,23 +78,38 @@ header a:hover { text-decoration: underline; }
 
 <p>If you look closely at the video, you'll notice numerous color and motion artifacts. These are not actual camera artifacts, but rather a consequence of the shitty early-90's AVI codec Imaging Studio uses. The solution was to export the frames as uncompressed BMP's first, then use FFMPEG to convert the sequence of BMP's into a high-quality video. At this point, I also discovered that by default, Imaging Studio does not apply gamma correction, leading to some washed-out looking images. Applying a gamma of 1.5 and turning up the contrast resulted in much prettier, contrastier videos:</p>
 
-<div class="video-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/9XtEa4YUhkk?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<video controls width="640" style="display:block; margin:1em auto;">
+  <source src="../../videos/9XtEa4YUhkk.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 <p>This past weekend, we (oneTesla) was at MuseCon in Chicago. One of the featured shows was Masters of Lightning (Terry Blake and Jeff Larson, with a pair of 12KW DRSSTC's). The sparks from the big coils were just bright enough to show up decently on the camera.</p>
 
 <p>500FPS:</p>
 
-<div class="video-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/wp3CVF6jV4k?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<video controls width="640" style="display:block; margin:1em auto;">
+  <source src="../../videos/wp3CVF6jV4k.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 <p>1000FPS (quick 'n dirty export with pretty bad artifacting):</p>
 
-<div class="video-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/kddpTutF8KA?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<video controls width="640" style="display:block; margin:1em auto;">
+  <source src="../../videos/kddpTutF8KA.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 <p>Jeff also brought his wire exploder, so we filmed that as well. Both videos at 1000FPS.</p>
 
-<div class="video-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/JLpxrx-QOmk?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<video controls width="640" style="display:block; margin:1em auto;">
+  <source src="../../videos/JLpxrx-QOmk.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
-<div class="video-wrapper"><iframe width="560" height="315" src="https://www.youtube.com/embed/puR9w4UkDG8?feature=oembed" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<video controls width="640" style="display:block; margin:1em auto;">
+  <source src="../../videos/puR9w4UkDG8.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
 
 <p>The exploding wire produces some interesting stills:</p>
 
