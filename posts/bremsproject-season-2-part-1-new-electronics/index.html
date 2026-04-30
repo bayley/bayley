@@ -81,51 +81,100 @@ Board </a>|| <a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZdkVMZW80VFVM
 
 <p>Tidbits of particular note:</p>
 
-<p>a = new FastPWM(PWMA); b = new FastPWM(PWMB); c = new FastPWM(PWMC);</p>
+<pre class="code">a = new FastPWM(PWMA);
+b = new FastPWM(PWMB);
+c = new FastPWM(PWMC);</pre>
 
-<p>NVIC_EnableIRQ(TIM1_UP_TIM10_IRQn); //Enable TIM1 IRQ</p>
+<pre class="code">NVIC_EnableIRQ(TIM1_UP_TIM10_IRQn); //Enable TIM1 IRQ
 
-<p>TIM1-&gt;DIER |= TIM_DIER_UIE; //enable update interrupt TIM1-&gt;CR1 = 0x40; //CMS = 10, interrupt only when counting up TIM1-&gt;CR1 |= TIM_CR1_ARPE; //autoreload on, TIM1-&gt;RCR |= 0x01; //update event once per up/down count of tim1 TIM1-&gt;EGR |= TIM_EGR_UG;</p>
+TIM1-&gt;DIER |= TIM_DIER_UIE; //enable update interrupt
+TIM1-&gt;CR1 = 0x40; //CMS = 10, interrupt only when counting up
+TIM1-&gt;CR1 |= TIM_CR1_ARPE; //autoreload on,
+TIM1-&gt;RCR |= 0x01; //update event once per up/down count of tim1
+TIM1-&gt;EGR |= TIM_EGR_UG;
 
-<p>TIM1-&gt;PSC = 0x00; //no prescaler, timer counts up in sync with the peripheral clock TIM1-&gt;ARR = 0x4650; //5 Khz TIM1-&gt;CCER |= ~(TIM_CCER_CC1NP); //Interupt when low side is on. TIM1-&gt;CR1 |= TIM_CR1_CEN;</p>
+TIM1-&gt;PSC = 0x00; //no prescaler, timer counts up in sync with the peripheral clock
+TIM1-&gt;ARR = 0x4650; //5 Khz
+TIM1-&gt;CCER |= ~(TIM_CCER_CC1NP); //Interupt when low side is on.
+TIM1-&gt;CR1 |= TIM_CR1_CEN;</pre>
 
 <p>This snippet of code sets up Timer 1 to run at 5Khz in center-aligned mode; that is, the center points of the switching waveforms when all three channels are off are aligned. This allows us to sample current when none of the phases are switching, hopefully reducing sensor noise. TIM1-&gt;ARR controls the switching frequency; halving its value doubles the switching frequency.</p>
 
-<p>RCC-&gt;APB2ENR |= RCC_APB2ENR_ADC1EN; // clock for ADC1 RCC-&gt;APB2ENR |= RCC_APB2ENR_ADC2EN; // clock for ADC2</p>
+<pre class="code">RCC-&gt;APB2ENR |= RCC_APB2ENR_ADC1EN; // clock for ADC1
+RCC-&gt;APB2ENR |= RCC_APB2ENR_ADC2EN; // clock for ADC2
 
-<p>ADC-&gt;CCR = 0x00000006; //Regular simultaneous mode, 3 channels</p>
+ADC-&gt;CCR = 0x00000006; //Regular simultaneous mode, 3 channels
 
-<p>ADC1-&gt;CR2 |= ADC_CR2_ADON; //ADC1 on ADC1-&gt;SQR3 = 0x0000004; //PA_4 as ADC1, sequence 0</p>
+ADC1-&gt;CR2 |= ADC_CR2_ADON; //ADC1 on
+ADC1-&gt;SQR3 = 0x0000004; //PA_4 as ADC1, sequence 0
 
-<p>ADC2-&gt;CR2 |= ADC_CR2_ADON; //ADC2 ON ADC2-&gt;SQR3 = 0x00000008; //PB_0 as ADC2, sequence 1</p>
+ADC2-&gt;CR2 |= ADC_CR2_ADON; //ADC2 ON
+ADC2-&gt;SQR3 = 0x00000008; //PB_0 as ADC2, sequence 1
 
-<p>GPIOA-&gt;MODER |= (1 &lt;&lt; 8); GPIOA-&gt;MODER |= (1 &lt;&lt; 9); GPIOA-&gt;MODER |= (1 &lt;&lt; 2); GPIOA-&gt;MODER |= (1 &lt;&lt; 3); GPIOA-&gt;MODER |= (1 &lt;&lt; 0); GPIOA-&gt;MODER |= (1 &lt;&lt; 1); GPIOB-&gt;MODER |= (1 &lt;&lt; 0); GPIOB-&gt;MODER |= (1 &lt;&lt; 1); GPIOC-&gt;MODER |= (1 &lt;&lt; 2); GPIOC-&gt;MODER |= (1 &lt;&lt; 3);</p>
+GPIOA-&gt;MODER |= (1 &lt;&lt; 8);
+GPIOA-&gt;MODER |= (1 &lt;&lt; 9);
+GPIOA-&gt;MODER |= (1 &lt;&lt; 2);
+GPIOA-&gt;MODER |= (1 &lt;&lt; 3);
+GPIOA-&gt;MODER |= (1 &lt;&lt; 0);
+GPIOA-&gt;MODER |= (1 &lt;&lt; 1);
+GPIOB-&gt;MODER |= (1 &lt;&lt; 0);
+GPIOB-&gt;MODER |= (1 &lt;&lt; 1);
+GPIOC-&gt;MODER |= (1 &lt;&lt; 2);
+GPIOC-&gt;MODER |= (1 &lt;&lt; 3);</pre>
 
 <p>This bit configures the ADC's. We are cheating a little here; the ADC's are set up in sequence mode, but the sequences are length 1. Because only two values are necessary for basic operation we don't have to worry about dealing with the sequencing (somewhat useful, as mbed somehow goes and clobbers ADC_EOC flag functionality).</p>
 
-<p>void zero_current(){ &nbsp; &nbsp; for (int i = 0; i &lt; 1000; i++) { &nbsp; &nbsp; &nbsp; &nbsp; ia_supp_offset += (float) (ADC1-&gt;DR); &nbsp; &nbsp; &nbsp; &nbsp; ib_supp_offset += (float) (ADC2-&gt;DR); &nbsp; &nbsp; &nbsp; &nbsp; ADC1-&gt;CR2  |= 0x40000000; &nbsp; &nbsp; &nbsp; &nbsp; wait_us(100); &nbsp; &nbsp; } &nbsp; &nbsp; ia_supp_offset /= 1000.0f; &nbsp; &nbsp; ib_supp_offset /= 1000.0f; &nbsp; &nbsp; ia_supp_offset = ia_supp_offset / 4096.0f * AVDD - I_OFFSET; &nbsp; &nbsp; ib_supp_offset = ib_supp_offset / 4096.0f * AVDD - I_OFFSET; }</p>
+<pre class="code">void zero_current()
+{
+    for (int i = 0; i &lt; 1000; i++) {
+        ia_supp_offset += (float) (ADC1-&gt;DR);
+        ib_supp_offset += (float) (ADC2-&gt;DR);
+        ADC1-&gt;CR2  |= 0x40000000;
+        wait_us(100);
+    }
+    ia_supp_offset /= 1000.0f;
+    ib_supp_offset /= 1000.0f;
+    ia_supp_offset = ia_supp_offset / 4096.0f * AVDD - I_OFFSET;
+    ib_supp_offset = ib_supp_offset / 4096.0f * AVDD - I_OFFSET;
+}</pre>
 
 <p>This function tries to compute an additional offset (caused by sensor drift, etc.) every time the controller resets; this is in addition to any measured calibration errors caused by resistor inaccuracies or AVDD error.</p>
 
-<p>p = pos.GetElecPosition() - POS_OFFSET; if (p &lt; 0) p += 2 * PI;</p>
+<pre class="code">p = pos.GetElecPosition() - POS_OFFSET;
+if (p &lt; 0) p += 2 * PI;
 
-<p>float sin_p = sinf(p); float cos_p = cosf(p);</p>
+float sin_p = sinf(p);
+float cos_p = cosf(p);
 
-<p>ia = ((float) adval1 / 4096.0f * AVDD - I_OFFSET - ia_supp_offset) / I_SCALE; ib = ((float) adval2 / 4096.0f * AVDD - I_OFFSET - ib_supp_offset) / I_SCALE; ic = -ia - ib;</p>
+ia = ((float) adval1 / 4096.0f * AVDD - I_OFFSET - ia_supp_offset) / I_SCALE;
+ib = ((float) adval2 / 4096.0f * AVDD - I_OFFSET - ib_supp_offset) / I_SCALE;
+ic = -ia - ib;
 
-<p>float u = CURRENT_U; float v = CURRENT_V;</p>
+float u = CURRENT_U;
+float v = CURRENT_V;
 
-<p>alpha = u; beta = 1 / sqrtf(3.0f) * u + 2 / sqrtf(3.0f) * v;</p>
+alpha = u;
+beta = 1 / sqrtf(3.0f) * u + 2 / sqrtf(3.0f) * v;
 
-<p>d = alpha * cos_p - beta * sin_p; q = -alpha * sin_p - beta * cos_p;</p>
+d = alpha * cos_p - beta * sin_p;
+q = -alpha * sin_p - beta * cos_p;
 
-<p>float d_err = d_ref - d; float q_err = q_ref - q;</p>
+float d_err = d_ref - d;
+float q_err = q_ref - q;
 
-<p>d_integral += d_err * KI; q_integral += q_err * KI;</p>
+d_integral += d_err * KI;
+q_integral += q_err * KI;
 
-<p>if (q_integral &gt; INTEGRAL_MAX) q_integral = INTEGRAL_MAX; if (d_integral &gt; INTEGRAL_MAX) d_integral = INTEGRAL_MAX; if (q_integral &lt; -INTEGRAL_MAX) q_integral = -INTEGRAL_MAX; if (d_integral &lt; -INTEGRAL_MAX) d_integral = -INTEGRAL_MAX; vd = KP * d_err + d_integral; vq = KP * q_err + q_integral; if (vd &lt; -1.0f) vd = -1.0f; if (vd &gt; 1.0f) vd = 1.0f; if (vq &lt; -1.0f) vq = -1.0f; if (vq &gt; 1.0f) vq = 1.0f;</p>
-
-<p>This is the juicy stuff that actually closes the d and q current loops. POS_OFFSET is a sensor offset measured by aligning the motor to the d-axis (phase A high, phases B and C low).</p>
+if (q_integral &gt; INTEGRAL_MAX) q_integral = INTEGRAL_MAX;
+if (d_integral &gt; INTEGRAL_MAX) d_integral = INTEGRAL_MAX;
+if (q_integral &lt; -INTEGRAL_MAX) q_integral = -INTEGRAL_MAX;
+if (d_integral &lt; -INTEGRAL_MAX) d_integral = -INTEGRAL_MAX;
+vd = KP * d_err + d_integral;
+vq = KP * q_err + q_integral;
+if (vd &lt; -1.0f) vd = -1.0f;
+if (vd &gt; 1.0f) vd = 1.0f;
+if (vq &lt; -1.0f) vq = -1.0f;
+if (vq &gt; 1.0f) vq = 1.0f;</pre>
 
 <p>The rest of the code should be fairly self-explanatory; the mbed project should run out of the box on a Nucleo-F446RE.</p>
 </body>
