@@ -37,7 +37,7 @@ header a:hover { text-decoration: underline; }
 <h1>An interesting scope trace</h1>
 <p class="date">Friday, August 4, 2017</p>
 
-<p><a href="images/DS1Z_QucikPrint11_full.png"><img class="bordered" src="images/DS1Z_QucikPrint11.png" alt=""></a>><p class="caption">Ch1 Voltage, Ch2 Current (20mV/A)</p>
+<p><a href="images/DS1Z_QucikPrint11_full.png"><img class="bordered" src="images/DS1Z_QucikPrint11.png" alt=""></a><p class="caption">Ch1 Voltage, Ch2 Current (20mV/A)</p>
 <p></p>
 
 <p>While debugging a laptop the other day I had a chance to throw a hall effect current probe on the DC input while it was running a game (NieR: Automata, just kind of chillin' around in the Resistance Camp). The trace is rather interesting - my interpretation is that there is that there some relatively low-power setup (the short dips to 6A on the cyan current trace), followed 8mS of lower-power GPU work (that has to be the GPU kicking in, the CPU (i7-4800MQ) can't possibly get close to 190W!), and 8mS of higher, but variable, GPU load.</p>
