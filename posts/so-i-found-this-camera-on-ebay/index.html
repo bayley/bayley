@@ -31,16 +31,33 @@ header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
 header a:hover { text-decoration: underline; }
 
 
-.video-wrapper {
-  position: relative;
-  width: 100%;
-  max-width: 640px;
-  margin: 1em auto;
+.video-row {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  margin: 1em 0;
 }
-.video-wrapper iframe {
+.video-row video {
+  max-width: 50%;
+  height: 360px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 1em 0;
+}
+.gallery a {
+  display: block;
+}
+.gallery img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  display: block;
+  border: 3px solid #000000;
+  padding: 4px;
+  box-sizing: border-box;
 }
 
 </style>
@@ -50,7 +67,8 @@ header a:hover { text-decoration: underline; }
 <h1>So I found this camera on eBay...</h1>
 <p class="date">Tuesday, August 6, 2013</p>
 
-<p><a href="images/f_0179_full.bmp"><img class="bordered" src="images/f_0179.bmp"></a><p class="caption">A thousand FPS of goodness</p>
+<a href="images/f_0179_full.jpg"><img class="bordered" src="images/f_0179.jpg"></a>
+<p class="caption">A thousand FPS of goodness</p>
 <p>A <a href="http://prom-sys.com/pdf/HG-SE.pdf" target="_blank">Redlake MotionXtra HG-SE</a>, to be precise. This camera does 1280x1024 24-bit color at 500FPS, and doubles in framerate every time the vertical resolution is halved, up to 32000FPS at 1280x16. It records to 1.3GB of internal SDRAM, giving 2 seconds of record time. While this may seem low, 2 seconds of footage at 500FPS translates into nearly a minute at 24FPS, and most fast events don't take all that long to happen anyway.</p>
 
 <p>I'm pretty sure (though not certain) that the camera uses a <a href="http://fast-vision.com/clientuploads/PDFs/PB-MV13_Product_Specification.pdf" target="_blank">Photobit PB-MV13</a>&nbsp;as its image sensor (the same sensor is found in cameras such as the Weisscam HS-1) and was made by AOS. The camera is identical to the AOS VITCam, and in fact, Redlake Imaging Studio is a rebranded version of AOS Imaging Studio.</p>
@@ -59,19 +77,15 @@ header a:hover { text-decoration: underline; }
 
 <p>The trickiest part of using this camera is lighting. At 500FPS, the camera is constrained to shutter speeds of 1/500 or faster. Furthermore, the 2005-era CMOS sensor it uses doesn't have the greatest sensitivity, and there is no option to turn up the sensor gain. Initial tests with room lighting proved to be a dismal failure. I switched to a 300W halogen bulb, which at least gave usable results:</p>
 
-<video controls width="640" style="display:block; margin:1em auto;">
-  <source src="../../videos/Df5Dgm4J0Y4.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
-
-<video controls width="640" style="display:block; margin:1em auto;">
-  <source src="../../videos/Xon2hXdmdIg.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+<div class="video-row">
+<video controls style="height:360px;"><source src="../../videos/Df5Dgm4J0Y4.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+<video controls style="height:360px;"><source src="../../videos/Xon2hXdmdIg.mp4" type="video/mp4">Your browser does not support the video tag.</video>
+</div>
 
 <p>Sadly, the sensor really wants high color-temperature (bluer) lighting, so there was no way to make the image look decent with a halogen. Fortunately, the home hydroponics market has spawned a bunch of semi-legit <a href="http://www.amazon.com/Apollo-Horticulture-GLK400GW19-Digital-Dimmable/dp/B004YXDHX6/ref=sr_1_11?ie=UTF8&amp;qid=1375839260&amp;sr=8-11&amp;keywords=metal+halide+light" target="_blank">electronic metal halide ballasts.</a> These are functionally equivalent to what the film industry calls "HMI" lights, and are good for around 25000 lumens at a color temperature of 5000K.</p>
 
-<p><a href="images/f_0181_full.bmp"><img class="bordered" src="images/f_0181.bmp"></a><p class="caption">Lenses!</p>
+<a href="images/f_0181_full.jpg"><img class="bordered" src="images/f_0181.jpg"></a>
+<p class="caption">Lenses!</p>
 <p>In addition, the camera is natively a&nbsp;<a href="https://www.google.com/url?sa=t&amp;rct=j&amp;q=&amp;esrc=s&amp;source=web&amp;cd=1&amp;cad=rja&amp;ved=0CCwQFjAA&amp;url=http%3A%2F%2Fen.wikipedia.org%2Fwiki%2FC_mount&amp;ei=2HMBUp-fCbOy4AP46IDYAg&amp;usg=AFQjCNGSQHoaX-qmtTv--84EKRsAbG-uFA&amp;sig2=JOVsyjq0XHoddUDBsCc88Q" target="_blank">C-mount</a>&nbsp;camera. Unfortunately, most C-mount lenses don't go above 16mm format, which means the edges of the image degrade in quality. The solution to this is to use SLR lenses and an adapter; I'm a Nikon guy, so I chose F-mount as my mount of choice. Nikon F also happens to have the most lenses out of any mount (since the mount has not changed since the early 60's!) Because the camera uses a sensor with a diagonal of 20mm, and not a full-frame 35mm sensor, the crop factor is approximately 2. This means that a 50mm normal lens behaves like a 100mm telephoto, and a 24mm wide-angle behaves like a normal lens. Putting the metal halide lighting, a 50mm f/1.8 Nikkor lens, and some Jello together gave the following video:</p>
 
 <video controls width="640" style="display:block; margin:1em auto;">
@@ -116,30 +130,19 @@ header a:hover { text-decoration: underline; }
 
 <p>The exploding wire produces some interesting stills:</p>
 
-<a href="images/f_0182_full.bmp"><img class="bordered" src="images/f_0182.bmp"></a>
-
-<a href="images/f_0183_full.bmp"><img class="bordered" src="images/f_0183.bmp"></a>
-
-<a href="images/f_0184_full.bmp"><img class="bordered" src="images/f_0184.bmp"></a>
-
-<a href="images/f_0185_full.bmp"><img class="bordered" src="images/f_0185.bmp"></a>
-
-<a href="images/f_0186_full.bmp"><img class="bordered" src="images/f_0186.bmp"></a>
-
-<a href="images/f_0187_full.bmp"><img class="bordered" src="images/f_0187.bmp"></a>
-
-<a href="images/f_0188_full.bmp"><img class="bordered" src="images/f_0188.bmp"></a>
-
-<a href="images/f_0189_full.bmp"><img class="bordered" src="images/f_0189.bmp"></a>
-
-<a href="images/f_0190_full.bmp"><img class="bordered" src="images/f_0190.bmp"></a>
-
-<a href="images/f_0191_full.bmp"><img class="bordered" src="images/f_0191.bmp"></a>
-
-<a href="images/f_0192_full.bmp"><img class="bordered" src="images/f_0192.bmp"></a>
-
-<a href="images/f_0191_full.bmp"><img class="bordered" src="images/f_0191.bmp" alt=""></a>
-
-<a href="images/f_0192_full.bmp"><img class="bordered" src="images/f_0192.bmp" alt=""></a>
+<div class="gallery">
+<a href="images/f_0182_full.jpg"><img src="images/f_0182.jpg"></a>
+<a href="images/f_0183_full.jpg"><img src="images/f_0183.jpg"></a>
+<a href="images/f_0184_full.jpg"><img src="images/f_0184.jpg"></a>
+<a href="images/f_0185_full.jpg"><img src="images/f_0185.jpg"></a>
+<a href="images/f_0186_full.jpg"><img src="images/f_0186.jpg"></a>
+<a href="images/f_0187_full.jpg"><img src="images/f_0187.jpg"></a>
+<a href="images/f_0188_full.jpg"><img src="images/f_0188.jpg"></a>
+<a href="images/f_0189_full.jpg"><img src="images/f_0189.jpg"></a>
+<a href="images/f_0190_full.jpg"><img src="images/f_0190.jpg"></a>
+<a href="images/f_0191_full.jpg"><img src="images/f_0191.jpg"></a>
+<a href="images/f_0192_full.jpg"><img src="images/f_0192.jpg"></a>
+<a href="images/f_0191_full.jpg"><img src="images/f_0191.jpg"></a>
+</div>
 </body>
 </html>
