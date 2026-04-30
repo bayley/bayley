@@ -30,6 +30,22 @@ header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #
 header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
 header a:hover { text-decoration: underline; }
 
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  padding-bottom: 56.25%;
+  margin: 1em auto;
+}
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
 </style>
 </head>
 <body>
@@ -46,36 +62,36 @@ header a:hover { text-decoration: underline; }
 
 <p>The trickiest part of using this camera is lighting. At 500FPS, the camera is constrained to shutter speeds of 1/500 or faster. Furthermore, the 2005-era CMOS sensor it uses doesn't have the greatest sensitivity, and there is no option to turn up the sensor gain. Initial tests with room lighting proved to be a dismal failure. I switched to a 300W halogen bulb, which at least gave usable results:</p>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/Df5Dgm4J0Y4?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/Df5Dgm4J0Y4"></iframe></div>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/Xon2hXdmdIg?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/Xon2hXdmdIg"></iframe></div>
 
 <p>Sadly, the sensor really wants high color-temperature (bluer) lighting, so there was no way to make the image look decent with a halogen. Fortunately, the home hydroponics market has spawned a bunch of semi-legit <a href="http://www.amazon.com/Apollo-Horticulture-GLK400GW19-Digital-Dimmable/dp/B004YXDHX6/ref=sr_1_11?ie=UTF8&amp;qid=1375839260&amp;sr=8-11&amp;keywords=metal+halide+light" target="_blank">electronic metal halide ballasts.</a> These are functionally equivalent to what the film industry calls "HMI" lights, and are good for around 25000 lumens at a color temperature of 5000K.</p>
 
 <p><a href="images/f_0181_full.bmp"><img class="bordered" src="images/f_0181.bmp"></a><p class="caption">Lenses!</p>
 <p>In addition, the camera is natively a&nbsp;<a href="https://www.google.com/url?sa=t&amp;rct=j&amp;q=&amp;esrc=s&amp;source=web&amp;cd=1&amp;cad=rja&amp;ved=0CCwQFjAA&amp;url=http%3A%2F%2Fen.wikipedia.org%2Fwiki%2FC_mount&amp;ei=2HMBUp-fCbOy4AP46IDYAg&amp;usg=AFQjCNGSQHoaX-qmtTv--84EKRsAbG-uFA&amp;sig2=JOVsyjq0XHoddUDBsCc88Q" target="_blank">C-mount</a>&nbsp;camera. Unfortunately, most C-mount lenses don't go above 16mm format, which means the edges of the image degrade in quality. The solution to this is to use SLR lenses and an adapter; I'm a Nikon guy, so I chose F-mount as my mount of choice. Nikon F also happens to have the most lenses out of any mount (since the mount has not changed since the early 60's!) Because the camera uses a sensor with a diagonal of 20mm, and not a full-frame 35mm sensor, the crop factor is approximately 2. This means that a 50mm normal lens behaves like a 100mm telephoto, and a 24mm wide-angle behaves like a normal lens. Putting the metal halide lighting, a 50mm f/1.8 Nikkor lens, and some Jello together gave the following video:</p>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/Mzj3sfXNKmY?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/Mzj3sfXNKmY"></iframe></div>
 
 <p>If you look closely at the video, you'll notice numerous color and motion artifacts. These are not actual camera artifacts, but rather a consequence of the shitty early-90's AVI codec Imaging Studio uses. The solution was to export the frames as uncompressed BMP's first, then use FFMPEG to convert the sequence of BMP's into a high-quality video. At this point, I also discovered that by default, Imaging Studio does not apply gamma correction, leading to some washed-out looking images. Applying a gamma of 1.5 and turning up the contrast resulted in much prettier, contrastier videos:</p>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/9XtEa4YUhkk?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/9XtEa4YUhkk"></iframe></div>
 
 <p>This past weekend, we (oneTesla) was at MuseCon in Chicago. One of the featured shows was Masters of Lightning (Terry Blake and Jeff Larson, with a pair of 12KW DRSSTC's). The sparks from the big coils were just bright enough to show up decently on the camera.</p>
 
 <p>500FPS:</p>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/wp3CVF6jV4k?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/wp3CVF6jV4k"></iframe></div>
 
 <p>1000FPS (quick 'n dirty export with pretty bad artifacting):</p>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/kddpTutF8KA?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/kddpTutF8KA"></iframe></div>
 
 <p>Jeff also brought his wire exploder, so we filmed that as well. Both videos at 1000FPS.</p>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/JLpxrx-QOmk?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/JLpxrx-QOmk"></iframe></div>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/puR9w4UkDG8?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/puR9w4UkDG8"></iframe></div>
 
 <p>The exploding wire produces some interesting stills:</p>
 

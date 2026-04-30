@@ -30,6 +30,22 @@ header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #
 header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
 header a:hover { text-decoration: underline; }
 
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  padding-bottom: 56.25%;
+  margin: 1em auto;
+}
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
 </style>
 </head>
 <body>
@@ -58,7 +74,7 @@ header a:hover { text-decoration: underline; }
 
 <p> Crappy phone video:</p>
 
-<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/U_aBUcZ47Uw?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+<div class="video-wrapper"><iframe allowfullscreen frameborder="0" src="https://www.youtube.com/embed/U_aBUcZ47Uw"></iframe></div>
 
 <p>class="" Random photos:</p>
 
