@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Weakening, Part 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Field Weakening, Part 2</h1>
+<p class="date">Sunday, July 29, 2018</p>
+
+<p>Recall in a <a href="../field-weakening-part-1/index.html">previous post</a>&nbsp;we had found an analytic solution to the field weakening problem. Unfortunately, the model is useless in practice; high currents (which are needed to cancel large amounts of PM flux) result in much lower inductances (which serves to decrease the amount of flux being canceled), resulting in numbers which are implausible and wrong.</p>
+
+<p>However, while back EMF depends on the inductances, flux linkage, currents, and speed, torque is independent of speed - the same \((I_d, I_q)\) will always produce the same torque, no matter what speed the motor is at. Furthermore, we already know the relationship between torque and the axis currents from <a href="http://build-its-inprogress.blogspot.com/2017/11/stall-torque-test-stand.html">stall testing</a>, and we can used this data as a black box to look up torque outputs from \(I_d\) and \(I_q\) inputs.</p>
+
+<p>We are going to make an additional huge assumption: at high speeds, the current is low. This is not necessarily true, but for motors designed to be aggressively field weakened, the achievable current is likely low due to the high inductances. This assumptions means we can use the voltage equations to compute the back EMF for most of the field weakened operating regime. Of course, there will be a transition around base speed where this assumption doesn't hold, but we can "fix that in post".</p>
+
+<p>Armed with this, we can write a simple C++ program (<a href="https://drive.google.com/open?id=1bHpYXo-AQOLmRbjpgwFG7-M_wFxH_t4A">source</a>, <a href="https://drive.google.com/open?id=1UdTNhktN7hD6pg-oLG646xyALvVx8I9h">executable</a>, <a href="https://drive.google.com/open?id=1LdR9P7rB8Qs6Akjz2bYqtZebF_SNNZou">sample input</a>)&nbsp;to search the entire space of \(I_d\) and \(I_q\) values. The program is not particularly good or fast, but the brute-force approach makes it very robust and trivially extensible to a saturated motor (just override the Vs2() function in the MotorModel class with a lookup table based one). In contrast, Newton's-method based approaches seem to fail if the voltage surface is too complex.</p>
+
+<p>The program generates some very reasonable output; for example, the following plot of power and torque versus speed for the HSG at 160V:</p>
+
+<a href="images/simulated_full.png"><img class="bordered" src="images/simulated.png"></a>
+
+<p>The flat part of the torque-speed curve extends up to what would traditionally be called "base speed" [1]. A surface PM machine spends most of its time operating in this regime, as operating over base speed results in reduced power output and efficiency. In contrast, an IPM is a constant-power device past base speed; this has several implications for system design:</p>
+
+<p><b>Hybrid vehicles</b>: Field weakening is very important for hybrid vehicles.&nbsp; Consumer hybrids have electric subsystems optimized for city driving. In order to optimize efficiency in this scenario, it is beneficial to have a high reduction between the motor and the wheels, to reduce the motor current required to accelerate the car. This typically means putting base speed somewhere around 40 mph, which means at highway speeds, the motor is operating well beyond base speed. Being able to produce power at these speeds is important for consistent performance.</p>
+
+<p>There is also a class of emerging high-performance hybrids. Typically, these use a combination of one or two motors, a medium sized (around 5KWh) battery pack, and a very high power forced-induction internal combustion engine. The electric subsystem is used to compensate for the narrow power band of the ICE by adding additional low-speed torque. It also usually provides power to all four wheels, improving handling and launch performance. Finally, it improves the regulatory status of such cars by at least nominally increasing the fuel economy. Once again, we find it beneficial to place base speed at a relatively low speed in order to maximize the launch torque delivered to the wheels (and reduce the weight of motor required to deliver that torque to the wheels); consequently, field weakening is needed to prevent the top speed of the car from being voltage-limited.</p>
+
+<p><b>Pure electric vehicles: </b>It is widely known that most EV's have a single-speed gearbox. This is entirely due to the power-speed profile of an IPM [2]; as the motor can reach peak power at very low speeds, a variable-speed transmission is not necessary to maximize power output across the entire operating range of the vehicle.</p>
+
+<p>In fact, we can simulate the broad power band of an IPM with a surface PM machine and a continuously-variable transmission. It is usually not desirable to do so [3]; multi-speed transmissions incur additional complexity, weight, cost, and losses, usually negating the improved torque density of the surface PM motor. The only cars that use surface PM motors (Honda, Hyundai) are hybrids which are strongly derived from existing gas-only cars and already have manual transmissions.</p>
+
+<p><b>Combat robots </b>[4]: Spinner weapons are very similar to cars - both are inertial loads that have highly variable speed profiles. Interior PM machines have obvious mechanical benefits, as the rotors are much more robust. In addition, having a virtually unlimited top speed makes match-ups more consistent. Having moderate weapon speeds is usually beneficial, as it improves energy transfer and tooth engagement. However, in the vertical-on-vertical matchup (which is becoming much more common), the robot with the higher blade speed hits first. In this case, being able achieve very high speeds can greatly improve chances of victory.</p>
+
+<p>And of course, higher-speed weapons hit harder if they do engage, so having the option to spin up to very high energies <i>can</i>&nbsp;be beneficial in certain situations.</p>
+
+<p><b>Notes</b></p>
+<p>[1] Technically, base speed also depends on stator current, so the correct terminology would be 'the base speed of the motor is 2000 rpm at 180A'.</p>
+
+<p>[2] Induction machines (Tesla) and synchronous reluctance motors (no one yet) have similar characteristics, and trade off torque density for reduced cost.</p>
+
+<p>[3] There are some designs which use a 2-speed transmission to further improve efficiency below base speed.</p>
+
+<p>[4] No one has done this yet, but someone should!</p>
+</body>
+</html>

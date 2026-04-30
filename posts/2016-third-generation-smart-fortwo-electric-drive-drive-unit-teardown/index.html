@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2016 (Third Generation) Smart ForTwo Electric Drive Drive Unit Teardown</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>2016 (Third Generation) Smart ForTwo Electric Drive Drive Unit Teardown</h1>
+<p class="date">Sunday, October 1, 2017</p>
+
+<p>In addition to the <a href="../2013-second-generation-nissan-leaf-drive-unit-teardown/index.html">Leaf drive unit</a>, we recently acquired a Smart ForTwo drive unit. This one is somewhat of a unicorn - there are no images available, and little information other than it uses a Bosch SMG 180/120 motor and is 55KW. It is also of particular interest because the SMG 180/120 is an off-the-shelf motor and therefore should be easy to integrate into other vehicles; in addition, it has a distinguished heritage, being used in such applications as the Fiat 500e and the front axle of the Porsche 918.</p>
+
+<p>Pre-shucking drive unit shot:</p>
+
+<a href="images/DSC03775_full.JPG"><img class="bordered" src="images/DSC03775.JPG"></a>
+
+<p>Integration is...poor. This makes sense since the Electric Drive was never a high volume vehicle - it was probably a compliance car designed to boost Mercedes' fleet mileage, and relied heavily on subsidies in EV-friendly states to break even.</p>
+
+<p>Donor vehicle's tag, for future reference:</p>
+
+<a href="images/DSC03777_full.JPG"><img class="bordered" src="images/DSC03777.JPG"></a>
+
+<p>First, a diversion - the air conditioner compressor:</p>
+
+<a href="images/DSC03780_full.JPG"><img class="bordered" src="images/DSC03780.JPG"></a>
+
+<p>The compressor is fully integrated - DC and CAN in. Internally, it is a scroll compressor:</p>
+
+<a href="images/DSC03783_full.JPG"><img class="bordered" src="images/DSC03783.JPG"></a>
+
+<p>and an interior PM motor:</p>
+
+<a href="images/DSC03789_full.JPG"><img class="bordered" src="images/DSC03789.JPG"></a>
+
+<a href="images/DSC03790_full.JPG"><img class="bordered" src="images/DSC03790.JPG"></a>
+
+<p>with a small inverter mounted to the back. Useful? Unlikely, unless you need an 370VDC air conditioner.</p>
+
+<p>Time to move on to the meatier components. The integrated charger is a 6.6KW unit made by Lear:</p>
+
+<a href="images/DSC03779_full.JPG"><img class="bordered" src="images/DSC03779.JPG"></a>
+
+<p>Once again, severe coolant draining was required before we could proceed further:</p>
+
+<a href="images/DSC03793_full.JPG"><img class="bordered" src="images/DSC03793.JPG"></a>
+
+<p>Once the coolant was drained, the charger came off with a few bolts, revealing a nice self-contained unit:</p>
+
+<a href="images/DSC03795_full.JPG"><img class="bordered" src="images/DSC03795.JPG"></a>
+
+<a href="images/DSC03796_full.JPG"><img class="bordered" src="images/DSC03796.JPG"></a>
+
+<p>We didn't look further into the charger, as we had minimal interest in turning it on, but it shouldn't be too hard to get running. Of note - the charger doesn't manage balancing, only AC-DC conversion.</p>
+
+<p>Let's look at the inverter next. Aha! A part number! The inverter is an EFP 2-3, made by Continental and <a href="http://www.zytekautomotive.co.uk/products/buy-direct-2/">sold by Zytek</a>.</p>
+
+<a href="images/DSC03778_full.JPG"><img class="bordered" src="images/DSC03778.JPG"></a>
+
+<p>A little bit of digging shows that it is a <a href="https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/symposia_1/downloads_11/Schaeffler_Kolloquium_2010_25_en.pdf">235A continuous, 355A peak</a>&nbsp;unit. A handful of bolts releases the inverter from the rest of the unit:</p>
+
+<a href="images/DSC03798_full.JPG"><img class="bordered" src="images/DSC03798.JPG"></a>
+
+<a href="images/DSC03800_full.JPG"><img class="bordered" src="images/DSC03800.JPG"></a>
+
+<p>Very small and cute. The HV cables probably weigh more than the power electronics.</p>
+
+<p>At this point we had released the motor-gearbox unit from the rest of the drive unit. Already looks promising - nice round motor, practically movable by a single person.</p>
+
+<p><a href="images/DSC03806_full.JPG"><img class="bordered" src="images/DSC03806.JPG"></a>><p class="caption">Hi Charles!</p>>After splitting the gearbox from the motor...</p>
+
+<a href="images/DSC03813_full.JPG"><img class="bordered" src="images/DSC03813.JPG"></a>
+
+<p>...we are left with the most <i>adorable </i>little traction motor:</p>
+
+<a href="images/DSC03812_full.JPG"><img class="bordered" src="images/DSC03812.JPG"></a>
+
+<p>The mounting pattern is very convenient:</p>
+
+<a href="images/DSC03809_full.JPG"><img class="bordered" src="images/DSC03809.JPG"></a>
+
+<p>Though dangling the 32kg motor off of those tabs is probably less than wise.</p>
+
+<p>The gearbox is almost identical to the Leaf's, just smaller:</p>
+
+<a href="images/DSC03816_full.JPG"><img class="bordered" src="images/DSC03816.JPG"></a>
+
+<p>Internally, it is very similar:</p>
+
+<a href="images/DSC03817_full.JPG"><img class="bordered" src="images/DSC03817.JPG"></a>
+
+<a href="images/DSC03824_full.JPG"><img class="bordered" src="images/DSC03824.JPG"></a>
+
+<a href="images/DSC03826_full.JPG"><img class="bordered" src="images/DSC03826.JPG"></a>
+
+<a href="images/DSC03801_full.JPG"><img class="bordered" src="images/DSC03801.JPG"></a>
+
+<p>We attempted to look inside the inverter next. It started out promising:</p>
+
+<a href="images/DSC03818_full.JPG"><img class="bordered" src="images/DSC03818.JPG"></a>
+
+<p>Oh hey, pin-style channels, presumably to reduce pressure drop.</p>
+
+<p>The HV cable harness is...</p>
+
+
+
+<p>...plugged in via giant blade terminals?!</p>
+
+<p>Unfortunately, at this point we were defeated - the inverter housing had some concerning ribbon cables running to the internal boards, and it was very unclear how to split the housing without tearing up the cables.</p>
+
+<p>Overall, this drive unit is very promising for small vehicle conversions. The poor integration is a blessing, as everything has sensible mounting holes, and there's a slim chance that it is possible to acquire the datasheet for the inverter and motor from their respective OEMs. Unfortunately 55/80KW (the latter is Bosch's peak rating for the motor) and 200Nm is not enough for a full car conversion - you would need a pair of them to get good power.</p>
+</body>
+</html>

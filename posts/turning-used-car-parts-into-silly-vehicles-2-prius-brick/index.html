@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turning Used Car Parts into Silly Vehicles 2: Prius Brick</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Turning Used Car Parts into Silly Vehicles 2: Prius Brick</h1>
+<p class="date">Wednesday, February 11, 2015</p>
+
+<p><a href="http://isopack.blogspot.com/2014/12/ford-fusion-motor.html" target="_blank">Previously</a>&nbsp;we (really just Nick) had managed to mount up the rotor and stator from a Ford hybrid and turn it into a working motor. The next step was to find a suitable controller for the motor, and what better place to look than the guts of a Toyota Prius?</p>
+
+<p>There has been some previous work done on the Prius inverter; <a href="http://techno-fandom.org/~hobbit/cars/ginv/" target="_blank">this fellow here</a>&nbsp;has a fairly extensive teardown of the assembly, complete with glamour shots of the gooey innards of the brick. I'll supplement his information with the following:</p>
+
+<ul>
+
+<p><li>The brick has significant internal propagation delays. At 20KHz, anything under 20% duty cycle is clamped to zero, and anything over 80% duty cycle is clamped to 100%.</li> <li>The internal power supplies expect a fairly low-impedance source; if your brick doesn't want to turn on check your power connections.</li> <li>The logic going into the brick is inverting; enable needs to be pulled low to turn on the phases, and the phases are HIGH when the inputs are low.</li> <li>The current sensors are 400A and 200A, respectively.</li> </ul></p>
+
+<p>The first step was to build a board to interface with the module. A bit of Eagle layout work gave the following board and schematic:</p>
+<a href="images/schem_full.png"><img class="bordered" src="images/schem.png"></a>
+<p><a href="images/brd_full.png"><img class="bordered" src="images/brd.png"></a>
+
+<p>The board is Arduino-shaped, but is actually meant to mount atop one of these:</p>
+
+<img class="bordered" src="images/schem.png">
+<p>An STM32F4 Nucleo, part of ST's latest attempt to push their high-performance ARM microcontrollers and actually a pretty good one at that. The hardware pins are Arduino-compatible, and the board can be programmed via the <a href="http://developer.mbed.org/" target="_blank">Mbed</a>&nbsp;online IDE. Sure, their libraries are as slow as balls, but even with the overhead of the Mbed libraries the Nucleo still has about 10x the performance of an Arduino, not to mention all-important hardware floating-point support.</p>
+
+<p>The board should be self-evident - X5 is a throttle input, X2 is hall sensors, X1 is 12V power, X3 and X4 control the two halves of the Prius brick (remember, there are two controllers in the brick!) in parallel, and X6 is a quick-and-dirty resistor-divider based input for the current sensors.</p>
+
+<p>We have a board - firmware was next. You can download the firmware package <a href="http://onetesla.com/media//1234adf452a4908a/priusbrick.zip" target="_blank">here</a>. A quick code walkthrough follows.</p>
+
+<p>Motor commutation is interrupt-based, with throttle polling and (in the future) the current loop runnin in the main loop. Math is done in floating point thanks to the STM32F4's hardware FPU.</p>
+
+<p><textarea cols="80" name="textarea" rows="14" wrap="VIRTUAL">void commutate() { motor->hall = (halla.read() << 2) + (hallb.read() << 1) + hallc.read();</p>
+
+<p>if (motor->hall != HNext[motor->last_hall] && motor->last_hall != 0) { motor->reverses++; if (motor->reverses < 2) return; } motor->reverses = 0; motor->last_hall = motor->hall; motor->last_time = motor->ticks; motor->major_pos = 60.0f * ATable[motor->hall]; motor->ticks = 0.0f; } </textarea></p>
+
+<p>The <span commutate </span><span routine is called once every sensor change. It converts the hall sensor reading to a position estimate (in intervals of 60 degrees) and stores it. It also zeroes the ticker that is used for position interpolation, and updates the motor speed estimate (</span><span motor-&gt;last_time</span><span ). In addition, the code also tries to detect and prevent jitter at the hall sensor transitions by maintaining forwards rotation of the motor when possible, which is crucial in preventing commutation misses.</span> <span </span> <textarea cols="90" name="textarea2" rows="31" wrap="VIRTUAL">void dtc_update() { motor->ticks += 1.0f; if (motor->ticks >= 6.0f * motor->last_time) motor->ticks -= 6.0f * motor->last_time;</p>
+
+<p>float delta = motor->ticks / motor->last_time * 60.0f;</p>
+
+<p>float angle = motor->major_pos + delta;</p>
+
+<p>float ia = angle - motor->sensor_phase; if (ia < 0) ia += 360.0f; if (ia >= 360.0f) ia -= 360.0f; float ib = ia - 120.0f; if (ib < 0) ib += 360.0f; float ic = ia + 120.0f; if (ic >= 360.0f) ic -= 360.0f;</p>
+
+<p>motor->dtc_a = sinetab[(int) (ia)] * motor->throttle; motor->dtc_b = sinetab[(int) (ib)] * motor->throttle; motor->dtc_c = sinetab[(int) (ic)] * motor->throttle;</p>
+
+<p>if (motor->halt) { pha = 0.0f; phb = 1.0f; phc = 0.0f; } else { pha = DB_COEFF * motor->dtc_a + DB_OFFSET; phb = DB_COEFF * (1.0f - motor->dtc_b) + DB_OFFSET; phc = DB_COEFF * motor->dtc_c + DB_OFFSET; } </textarea></p>
+
+<p>The <span dtc_update</span> routine is called at regular intervals (in the default firmware, 5KHz). It does two things: measure the time elapsed since the last commutation (<span motor-&gt;ticks += 1.0f</span>) and update the duty cycle via a table lookup.</p>
+
+<p>In its current state the firmware isn't really production-ready; the lack of current control makes it too unwieldy for use on large vehicle, but it should at least get us off the ground for further testing.</p>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The K39 mini-ITX case</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>The K39 mini-ITX case</h1>
+<p class="date">Sunday, October 11, 2020</p>
+
+<a href="images/DSC_4858_full.jpg"><img class="bordered" src="images/DSC_4858.jpg"></a>
+
+<p><b>Intro: the tiny and elusive K39</b></p><p>The K39 is the worlds' smallest case with discrete GPU support. No one really knows where it came from; there are several K39 variants listed on Chinese shopping site <a href="taobao.com" target="_blank">Taobao</a>. There's even one listed on <a href="https://www.amazon.com/Aluminum-Chassis-Computer-Included-Graphics/dp/B088MBYS5S" target="_blank">Amazon</a>, with Prime shipping to boot, but at $148 with no PSU, it's of questionable value.</p><a href="images/DSC_4873_full.jpg"><img class="bordered" src="images/DSC_4873.jpg"></a>><p class="caption">K39 specifications</p>><p>The K39 is an odd case; it throws away&#8230;every feature&#8230;to achieve its small size. It has no drive bays, no external ports, and of course no lighting. Instead, it relies on onboard storage and rear I/O ports (though it is worth noting there are obscure K39 variants with a single USB port and a single 3.5mm jack). However, it is incredibly small - at 3.9 to 4.5L depending on the variant, it is even smaller than the 5.0L NFC SkyReach 4 Mini. Like the S4 Mini, it is limited to short (180mm) video cards. It also supports standard flex-ATX PSUs, though there are many caveats...</p><p><b>The K39 power supply</b></p><p>While the K39 can mount generic flex-ATX PSUs, it is, for all intents and purposes, a case with a built-in PSU. The K39 PSUs are very cheap 80Plus Gold rated units, built from recycled server parts.</p><a href="images/DSC_4874_full.jpg"><img class="bordered" src="images/DSC_4874.jpg"></a></p>
+
+<img class="bordered" src="images/build.png"><p>In order to make the PSU more compact, the stock cable harnesses are cut short and soldered into a modular breakout board. Innovatively, the PSU uses thin, high-temperature silicone wire, which is both flexible and capable of carrying high currents. Due to cable routing restrictions, the modular cables are more or less essential for operation.</p><p>While it is possible to buy a K39 with no power supply, there isn't really a reason to do so. The modular supplies cost much less than the competition, and are available up to 600W, which is much more than the case can dissipate.</p><p><b>The build</b></p><a href="images/DSC_4844_full.jpg"><img class="bordered" src="images/DSC_4844.jpg"></a>
+
+<p>The actual computer inside this case is strange and sort of terrible. It uses a long-discontinued ASRock X99 board, a 120W 14-core Xeon, and an R9 Nano. The ASRock board has gained some sort of strange cult following and costs as much now as it did new (or maybe there are a ton of people who need 128GB on an ITX board?). The Xeons are very cheap, but not very fast, with any cost savings over a Ryzen 3000 CPU immediately nulled by high motherboard prices. The Nano was never very good, it performs somewhere between a 1060 6GB and a 1070, but is crippled by its 4GB of VRAM. A dubious perk is that it is almost the fastest short card supported by macOS; the <a href="https://www.powercolor.com/product?id=1581404657" target="_blank">AXRX 5700 ITX</a>&nbsp;can only be imported from China for a huge amount of money.However, the components serve their purpose as being a maximum challenge testbed for the build. The X99e-ITX/ac is a very hard board to build around, especially with a 47mm cooler restriction. My previous <a href="../high-speed-vcr-2018/index.html" target="_blank">thin X99 build</a> had an 83mm clearance which was still quite difficult to work with - it required a discontinued Cooler Master cooler, custom waterjet stainless brackets, and a machined-down 120mm fan. The Nano's TDP is also at the top end of short cards; the other contenders (the 1070, RX 5700, and 2070) have similar ratings.</p>
+
+<p><b>Build notes</b></p>
+
+<p><a href="images/DSC_4855_full.jpg"><img class="bordered" src="images/DSC_4855.jpg"></a></p>
+
+<a href="images/DSC_4847_full.jpg"><img class="bordered" src="images/DSC_4847.jpg"></a>
+
+<p>There's surprisingly little to say here. The K39 variants are all a little awkward to work with because they require a complete disassembly for component installation. On this flavor, the front panel comes off to reveal a freestanding motherboard tray. The I/O shield pops into the outer shell, then the tray with installed motherboard and riser slides in. The PSU and PSU cables go in next, followed by wiring, the GPU, and finally the front panel. This is where the super-flexible PSU cables come in handy; it would be impossible to route normal cables in the case.</p>
+
+<p>The standard PSUs actually have a SATA power connector on them, but there is no room in the case for a 2.5" drive. My understanding is that folks who have 2.5" drives in the case use foam tape to affix them to one of the side panels.</p>
+
+<p><b>Cooling</b></p>
+
+
+
+<p>I was targeting a laptop-like acoustic profile on this build; that is, quiet when idle and loud and hot under load. I had originally wanted to use a 1U Dynatron vapor chamber active cooler. Unfortunately, the Dynatron was more or less unusable; it ran extremely hot (60C! at idle) and was amazingly loud. Even with a 50mV undervolt and a custom fan curve that ran minimum speed until 75C, the blower would randomly spool up with even one core active.</p>
+
+<p>It was clear that some more "engineering" was needed. Fortunately, 47mm just barely clears a 1U passive cooler (29mm) with a 15mm thick fan stacked on top. To find a fan, I took to the trusty old technique of disassembling stock coolers; stock coolers are often laughed at, but to get sufficient cooling performance out of a small, cheap heatsink requires a serious fan. I ended up using a 70mm, 8.4W fan out of an FM2+ stock cooler:</p>
+
+
+
+<a href="images/DSC_4846_full.jpg"><img class="bordered" src="images/DSC_4846.jpg"></a>
+
+<p>The fan required a bit of minor machining (it had mounting feet that put it over the height limit). Some brackets were drawn up and printed&#8230;</p>
+
+<a href="images/DSC_4848_full.jpg"><img class="bordered" src="images/DSC_4848.jpg"></a>
+
+<p>&#8230;and the whole thing was put together with some screws and 3M VHB tape.</p>
+
+<a href="images/DSC_4850_full.jpg"><img class="bordered" src="images/DSC_4850.jpg"></a>
+
+<p><a href="images/DSC_4849_full.jpg"><img class="bordered" src="images/DSC_4849.jpg"></a></p>
+
+<a href="images/DSC_4852_full.jpg"><img class="bordered" src="images/DSC_4852.jpg"></a>
+
+<p><a href="images/DSC_4857_full.jpg"><img class="bordered" src="images/DSC_4857.jpg"></a> The small 40mm fan is critical; without it, the CPU would cook the SSD enough to severely throttle, meaning a lengthy cooldown period was necessary after heavy loads. It also cools the PCH by about 15C, which is not too bad for such an anemic fan.</p>
+
+<a href="images/fan_curve_full.png"><img class="bordered" src="images/fan_curve.png"></a>
+
+<p>The cooler bolts into place neatly, and the VHB seems to handle the high temperatures just fine.</p>
+
+<p><b>Performance</b></p>
+
+
+
+<p>We'll start with the bad news: the 2683 v3 is no longer fast. It does score a healthy 180 fps on KeyShot, but that's merely the performance of a 9900K, a CPU with six fewer cores. On the other hand, it does perform like a $350 CPU for $120, so if rendering is all you do it's not a bad choice.</p>
+
+<p>There are a couple ways to tweak performance. An X99 + Xeon specific is to undervolt the CPU by 50mV. Furthermore, most boards allow custom-tweaked fan curves:</p>
+
+<a href="images/idle_edc_50mV_full.png"><img class="bordered" src="images/idle_edc_50mV.png"></a>
+
+<p>This is pretty necessary with a small, noisy fan; most boards idle too high by default. With a tweaked fan curve and small undervolt, the CPU idles at a slightly-warm-but-not-concerning 50C:</p>
+
+<a href="images/DSC_4840_full.jpg"><img class="bordered" src="images/DSC_4840.jpg"></a>
+
+<p>And a fairly nominal 66W:</p>
+
+<a href="images/DSC_4842_full.jpg"><img class="bordered" src="images/DSC_4842.jpg"></a>
+
+<p>Load is much more interesting. Most boards have some manner of power tuning available. On this particular board, the electrical design current (EDC) was settable, but unfortunately, the limit did not seem to correspond to actual amps. Thankfully, it was monotonic...setting an EDC of 80 resulted in a load power consumption of about 180W:</p>
+
+<a href="images/load_edc_50mV_full.png"><img class="bordered" src="images/load_edc_50mV.png"></a>
+
+<p>Delta-over-idle of 114W corresponded to an all-core speed of 2.3GHz and a load temperature of 78C.</p>
+
+<a href="images/ssd_load_edc_50mV_full.png"><img class="bordered" src="images/ssd_load_edc_50mV.png"></a>
+
+<p>Importantly, neither the SSD nor the DIMMs overheated, though the memory does get quite warm:</p>
+
+<p><a href="images/DSC_4843_full.jpg"><img class="bordered" src="images/DSC_4843.jpg"></a> Removing the current limit results in 200W even of power consumption, representing a 134W delta-over-idle.</p>
+
+<p><a href="images/load_50mV_full.png"><img class="bordered" src="images/load_50mV.png"></a> At this point, the fans get really loud, but temperatures are still in control:</p>
+
+<p><a href="images/ssd_load_50mV_full.png"><img class="bordered" src="images/ssd_load_50mV.png"></a> The RAM is now looking uncomfortably hot - some heatspreaders might be warranted...</p>
+
+<p><a href="images/ssd_load_50mV_full.png"><img class="bordered" src="images/ssd_load_50mV.png" alt=""></a></p>
+<p><b>Conclusion</b></p>
+
+
+
+<p>We learned today that it is possible to dissipate 135W with a 47mm cooler. We also learned the importance of ambient airflow - the 40mm fan doesn't move much air, but was absolutely critical for success. In addition, we learned that Haswell Xeons have underwhelming performance in 2020, though for the price they are pretty solid. Fortunately, a lot of this is still applicable to the upcoming Ryzen 5000 CPUs; 135W is perfect for getting stock performance out of a 105W Ryzen 5000. True masochists might also consider the EPC621D4I; with careful tuning, a 28-core Xeon Platinum may be possible.</p>
+
+</body>
+</html>

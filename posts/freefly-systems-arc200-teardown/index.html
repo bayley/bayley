@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freefly Systems ARC200 teardown</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Freefly Systems ARC200 teardown</h1>
+<p class="date">Wednesday, March 6, 2019</p>
+
+<a href="images/DSC_2704_full.jpg"><img class="bordered" src="images/DSC_2704.jpg"></a>
+
+<p>Most motor controllers are bad. They range from not really doing motor control (any hobby controller, eBike controllers) to being electrically questionable (small VESCs) or having flaky (SimonK and BLHeli, which in addition, don't do real motor control) or confusing (Sevcon) firmware, to being mechanically questionable (most 'servo drives').</p>
+
+<p>On the surface, the ARC200 doesn't really distinguish itself; nominally, a '200A 48V inverter with FOC' isn't much different from any of the large VESC variants out there. However, none of the big VESCs are great (questionable layout, too much electrolytic capacitance, terrible connector choices, too expensive), and the ARC200 sits at a comfortable price point above the bad Chinese controllers but well below the VESCs and industrial servo drives. In addition, I am good friends with several engineers at Freefly, and had high hopes that their involvement in the product would make it not bad.</p>
+
+<p><b>What Makes a Motor Controller?</b></p>
+<p>When most people evaluate a motor controller, they immediately jump to the power stage. However, the power stage is but a small part of the system, and with power MOSFETs getting cheaper and better, device selection and layout are becoming less and less critical.</p>
+
+<p>All DC-operated inverters share the following equally important building blocks:</p>
+
+<p><b>Microcontroller and firmware:&nbsp;</b>You can't really screw up the implementation of a microprocessor, but boy is it possible to screw up an implementation of FOC. The core algorithms are probably right (you quickly notice swapped variables or extra factors of -1), but managing the rest of the state machine is much harder. Startup conditions, integral windup, throttle bounds, and interrupt priority are a few of the many ways to go wrong. The firmware is probably the hardest to test, as some edge operating conditions are difficult to trigger on the bench.</p>
+
+<p>On the other hand, writing good motor control firmware is no different from writing any other kind of software, but most hardware engineers (and many software engineers!) don't have formal training in writing robust code.</p>
+
+<p><b>Low voltage power supply (LVPS):&nbsp;</b>The LVPS is a DC-DC converter that takes the DC link voltage and generates the 12-15V and 3.3-5V rails to power the gate drive and logic, respectively. The LVPS is a somewhat tricky part to design; typically, it is built using an off-the-shelf SMPS controller IC. Commercial SMPS controllers are "black boxes" that usually expect relatively clean DC input and a slow load. Inverter applications, in contrast, are very noisy, since the DC link is full of transients from the power stage.&nbsp; Cheaper or very low-voltage controllers will usually run the logic off a LDO, possibly with a resistor in series. This suffers from a similar problem; in fact, an unfiltered LDO is <i>guaranteed</i>&nbsp;to pass input transients to the output, as no linear regulator is capable of handling sub-microsecond input changes.</p>
+
+<p>LVPS failures will usually take out the entire inverter, since the failing logic and gate drive rails will put the entire control stage in an invalid state for several milliseconds, leading to desaturation or shoot-through of the power stage. In addition, failure of the LVPS to regulate (due to an input transient) will often damage the control stage by passing the transient to the output.</p>
+
+<p><b>Isolation and gate drive: </b>The gate drivers turn the power MOSFETs on and off. There are various levels of sophistication; the dumbest gate drivers are just a pair of complementary BJTs, the smartest ones integrate capacitive isolation, desat detection, and fault signaling. Closely related is how the gate drives are powered. Most low-voltage controllers power all six off a single 12 or 15V rail, and use bootstrap capacitors and diodes to generate the high-side voltages. This adds the obvious benefit of simplicity, but makes layout a little tricky (the 12V rail has to fan out to all six gate drives) and has the rather large disadvantage of connecting the logic and power grounds. Circulating ground currents can then potentially upset the microcontroller and LVPS.</p>
+
+<p>In contrast, high voltage inverters always fully isolate the gate drives, for safety reasons. This has the neat benefit of completely separating the control and power grounds (indeed, most 300V+ controllers require a separate low voltage power supply as input), but adds a ton of complexity.</p>
+
+<p><b>I/O: </b>Control inputs are dangerous, because they often run over a long wire. Small controllers rarely isolate their inputs, which means analog and serial control cables contain a wire directly connected to the ground of the microcontroller. Needless to say, attaching a large antenna to logic ground and having it pick up every switching transient in the system often leads to poor performance.</p>
+
+<p>Industrial servo drives almost universally have optically isolated inputs. In this case, the control signal drives the LED in an optoisolator, removing the need to bring logic ground out of the controller. Annoyingly, most hobby controllers marketed as 'opto' don't actually have optoisolated inputs; 'opto' in this case only means that the controller does not provide a 5V accessory power supply.</p>
+
+<p><b>Power stage:&nbsp;</b>&nbsp;And now, we finally get to the power stage. The choice of power device is practically a non-issue in this day and age, but layout still requires some consideration, especially in small controllers (where cost and compactness considerations sometimes lead to electrical compromises). In particular, very high-current, low-voltage controllers have trouble finding space for enough copper to carry the full phase current, and sometimes run into package current limitations as well.</p>
+
+<p>Surprisingly enough, high-voltage inverters are much easier to lay out. The smaller ones (400V, up to ~50A) are covered by fully integrated '<a href="https://media.digikey.com/pdf/Data%20Sheets/Fairchild%20PDFs/FSBB20CH60B.pdf">smart power modules</a>', and the larger ones (up to ~300A) are covered by sixpack IGBT modules (which contain 3 half bridges sharing a DC link, but no gate drive).</p>
+
+<p>Selecting capacitors is also somewhat of a black art. Electrolytic capacitors are mostly resistors at high frequencies, and a poor implementation of an electrolytic DC link capacitor can be worse than nothing (the energy stored helps blow up the devices in case of a failure). On the other hand, insufficient DC link capacitance leads to high ripple current in the DC link cables (which could be long, and therefore potential sources of EMI) and high voltage transients (switching spikes aside, the average DC link voltage + half the peak to peak ripple needs to remain under the voltage rating of the devices). For large high-voltage inverters, the cost and weight of the capacitors is often equal to that of the switching devices.</p>
+
+<p><b>Electromechanical components: </b>Connector selection is a matter of taste and application. The automotive and aerospace industries have stringent isolation, water-resistance, and even coloration requirements. An inverter for an OEM robotics application might value weight and compactness over waterproofing, and an industrial controller would use common connectors found in automation. There are clear wrong choices (pin headers come to mind), but never a single "best" connector. The same goes for housings and thermal management.</p>
+
+<p><b>The Actual Teardown</b></p>
+<p>Phew, that was a lot of intro. This teardown has an associated <a href="https://www.flickr.com/photos/169976568@N08/albums/72157679169383178">Flickr album</a>&nbsp;containing high-res images, because nothing sucks more than not being able to see the part number on an IC. For convenience, some of the images will be reproduced here, but are limited to Blogger's 1600x1200 resolution.</p>
+
+<p><b><u>Overview, Microcontroller, and LVPS</u></b></p>
+
+<a href="images/47244131792_3a1330bfc2_o.jpg"><img class="bordered" src="images/47244131792_3a1330bfc2_z.jpg" width="640"></a>
+
+<p>The ARC200 is constructed as a two-board stack; the top board contains the LVPS, microcontroller, and additional logic, and the bottom board carries the power devices, gate drive, and capacitors.</p>
+
+<p>The microprocessor is an <a href="https://www.st.com/content/ccc/resource/technical/document/datasheet/96/ed/61/9b/e0/6c/45/0b/DM00166116.pdf/files/DM00166116.pdf/jcr:content/translations/en.DM00166116.pdf">STM32F746NGH6</a>, which is a serious part that costs almost $12 in quantity. For better or for worse, this is the largest microcontroller I have seen in a motor control application (it beats out the F446RE in my own designs). In addition, the microcontroller is connected to a <a href="https://www.digikey.com/product-detail/en/micron-technology-inc/MT29F4G01ADAGDWB-IT-G-TR/557-1671-1-ND/6207210">512MB SPI Flash</a>, so there is plenty of room for expansion and future features if so desired. The main logic rail is generated by a <a href="http://www.ti.com/lit/ds/symlink/lm5116.pdf">LM5116</a>, which is a 100V-capable buck controller IC.</p>
+
+<p>Visible towards the right (near the I/O connectors) are a <a href="http://hades.mech.northwestern.edu/images/5/5e/MCP2562.pdf">MCP2562 CAN transceiver</a>, a <a href="http://www.ti.com/lit/ds/snosc69d/snosc69d.pdf">LMV612</a> dual op-amp, and a <a href="https://toshiba.semicon-storage.com/info/docget.jsp?did=16839&amp;prodName=TLP2631">TLP2361 </a>dual optocoupler. The CAN transceiver's purpose is obvious (though it is worth noting CAN is not included in the available external interfaces), the LMV612 probably serves to buffer analog throttle and the TLP2361 probably buffers various forms of digital throttle. Also visible are some small DIP switches, which probably shouldn't be flipped.</p>
+
+<p><b><u>Additional Logic</u></b></p>
+
+<a href="images/40331802563_f6c4b122be_o.jpg"><img class="bordered" src="images/40331802563_f6c4b122be_z.jpg" width="640"></a>
+<p>The backside of the logic board reveals several additional components. A number of LMV612's likely provide additional analog functionality. To the left, a <a href="http://www.ti.com/lit/ds/symlink/tps542941.pdf">TPS542941&nbsp;buck regulator generates the 5 and 3.3 V rails, augmented by a healthy number of ceramic capacitors. To the right, the capacitors and MOSFETs (<a href="https://www.infineon.com/dgdl/Infineon-BSC070N10NS5-DS-v02_02-EN.pdf?fileId=5546d4624a0bf290014a0fc62d9d6b3c">low side</a>, <a href="https://www.infineon.com/dgdl/Infineon-BSC117N08NS5-DS-v02_00-EN.pdf?fileId=5546d4624ad04ef9014ae97632721c1b">high side</a>) for the LVPS are visible - the LM5116 does not integrate switches. A <a href="images/47244131332_02cf238780_z.jpg">diode</a>&nbsp;likely provides reverse polarity protection.&nbsp;On the upper right, there is an ST <a href="https://www.mouser.com/PCN/STMicroelectronics_7341.pdf">M24128</a>&nbsp;- a somewhat strange choice given the amount of FLASH available on the F7, but perhaps it saves flash wear?</p>
+
+<p>On the bottom left, a tiny <a href="https://www.rigado.com/products/modules/bmd-350/">Rigado BMD-350</a>&nbsp;provides BLE connectivity. This is a trick to avoid having to FCC certify the 2.4GHz part of the controller, as well as making layout easier (implementing RF SoC's can be tricky).</p>
+
+<p>Also visible all around the board are the short board stacking headers that connect the logic deck to the bottom board.</p>
+
+<p><b><u>Gate Drives</u></b></p>
+
+<a href="images/47244131452_d89bd172d2_o.jpg"><img class="bordered" src="images/47244131452_d89bd172d2_z.jpg" width="640"></a>
+<p>The gate drive uses a standard bootstrapped design with some twists. Because level-shifted gate drive IC's top out at 4A (and even those are somewhat fragile) and fully isolated drives are very expensive, the gate drive stage uses <a href="http://www.mouser.com/ds/2/149/FAN3122C-336105.pdf">FAN3122&nbsp;9A discrete drivers, bootstrap diodes, and Silabs <a href="https://www.silabs.com/documents/public/data-sheets/si861x-2x-datasheet.pdf">SI8620BB</a>&nbsp;digital isolators. In addition to providing high-side control, the isolators serve to somewhat protect the microcontroller from transients in the power stage. A column of <a href="https://www.diodes.com/assets/Datasheets/AP2210.pdf">tiny linear regulators</a>&nbsp;powers the isolators.</p>
+
+<p>A number of diodes provide various functionalities including bootstrapping, turn-on/turn-off time separation, and gate protection.</p>
+
+<p>Also visible here are the DC link capacitors, six 180uF 63V parts. The lack of ceramic capacitors is disappointing, but realistically, at the RMS currents the ARC200 targets, 100V/200uF of ceramics would have been required, an expensive proposition at any time and especially now during the ceramic capacitor shortage.</p>
+
+<p><b><u>Power Stage</u></b></p>
+
+<a href="images/47244131652_4a6f5ce151_o.jpg"><img class="bordered" src="images/47244131652_4a6f5ce151_z.jpg" width="640"></a>
+<p>The power stage uses four <a href="https://www.digikey.com/product-detail/en/toshiba-semiconductor-and-storage/TPH2R608NHL1Q/TPH2R608NHL1QCT-ND/5456290">TPH2R608NH&nbsp;devices per switch. These are very economically priced parts, only 67 cents in full reel quantity for a 75V 2 mohm FET with reasonable gate charge. In fact, they are cheap enough that to the right, three more of them are used to provide anti-spark functionality. Current sensing is done with three (!?) huge 250uohm shunts. Appearances are deceiving; the SOIC device next to each shunt is not a shunt amplifier, but rather another SI8620BB. Instead, current sense amplification is likely implemented using several of the many LMV612's on the logic deck.</p>
+
+<p><b><u>Mechanical Design</u></b></p>
+
+<a href="images/40331802433_60691ef350_o.jpg"><img class="bordered" src="images/40331802433_60691ef350_z.jpg" width="640"></a>
+
+<a href="images/47244131332_02cf238780_o.jpg"><img class="bordered" src="images/47244131332_02cf238780_z.jpg" width="640"></a>
+
+<p>The thermal path to the case is provided by several thick thermal pads. Heatsinking of the power stage is done entirely through the top of the packages; this is often worse than through vias in the board, but allows for more design flexibility (and the Toshiba FETs in particular have pretty thin top epoxy). The springs in the top image are used to keep the logic board pressed down against the power board, which could have implications for reliability in high-g applications. Silicone sealing is visible along the entire seam of the enclosure (the nature of this sealing means once an ARC200 is disassembled, it will be difficult to waterproof it again).</p>
+
+<p><b>Additional Commentary</b></p>
+<p>This is a pretty good controller. The logic stage is intense, featuring three buck converters, SPI flash memory, and possibly the largest microcontroller I have ever encountered in a motor control application. Freefly's implementation of sensorless FOC is class-leading, and the computing power of the F7 leaves room for potential new algorithms (such as HFI for salient motors). I generally don't believe in sensorless control (magnetic encoders are cheap and easy), but that kind of feature is perhaps relevant at this level. The LVPS is nothing particularly exciting, but the LM5116 is a good chip and the switching devices used in the buck converter are beefy to the point of being excessive.</p>
+
+<p>The gate drive stage seems solid but perhaps a bit unusual, as it utilizes bootstrapped discrete drivers in combination with external RF-based isolators. I would like to do a further analysis for the circuit at some point, as some aspects are not immediately clear (for example, there appear to be six dual-channel isolators for six drivers, and VDD2 on the isolators appears to come from the bootstrapped supply).</p>
+
+<p>The power stage is very solid - the switches use four 2 mohm devices each for a total resistance of 500 uohms per FET. This is much less than the resistance of the motor and at this level, switching losses are a huge part of the total losses, meaning adding more FETs doesn't necessarily improve performance by much.</p>
+
+<p>For the price, I would have liked to see more isolation - it seems possible to build a 5-channel isolated supply for around $10 in 1ku. A fully isolated design is not inherently superior at 48V, but it greatly eases integration if there are multiple inverters in the system. That being said, testing the isolated supply poses its own challenges; at that point, the LVPS approaches the rest of the inverter in complexity. I would also have liked to see an all-ceramic DC link capacitor, but I don't know how that would have affected the retail cost of the controller - a ceramic capacitor suitable for 140Arms operation might very well be an incredibly expensive object.</p>
+</body>
+</html>

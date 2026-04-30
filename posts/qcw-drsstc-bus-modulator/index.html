@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QCW DRSSTC Bus Modulator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>QCW DRSSTC Bus Modulator</h1>
+<p class="date">Thursday, December 22, 2011</p>
+
+<p>The big new hit in the coiling community is the "QCW" topology - essentially a DRSSTC with an arbitrary waveform generator on the bus. QCW's run at long pulse lengths (typically 10 ms) and relatively low peak currents (only a few hundred amps, compared to the 1000+ amps in large DRSSTC's). By ramping up the bus voltage slowly, QCW's can maintain low topload voltages while producing long spark lengths, thereby avoiding the flashover problems associated with smaller coils. For reference, Steve Ward's coil did ~60" of spark off a 9" secondary. The current theory is that the gradually increasing output voltage allows the spark to follow its own ion channel better, leading to longer sparks. The core of the QCW DRSSTC, and the part that sets it apart from classic DRSSTC's, is that your usual fixed bus voltage (doubler/variac/boost converter/whatever) is replaced by a regulated step-down converter. The converter modulates the pulsed output from a capacitor bank on its DC bus into a ramp, which then powers the bridge in the DRSSTC. Rough schematic of the power end:</p>
+
+<a href="images/power_full.png"><img class="bordered" src="images/power.png"></a>
+
+<p>Nothing special - just a synchronous buck/class-D amplifier. Q1 and Q2, which are IGBT modules, chop up the DC input, and L1 and C3 form a low-pass filter which turns the square wave back into a DC voltage. Q2 is essential because it allows the output capacitor to be discharged rapidly. C1, C2, R1, R2, D1, D2 form RCD snubbers on the bricks to keep them nice and cool. Bricks need beefy gate drives, especially important here since we are hard switching:</p>
+
+<a href="images/gatedrivesch_full.png"><img class="bordered" src="images/gatedrivesch.png"></a>The optocoupler is a 2.5A gate drive which drives the P-N half-bridge, which drives the gate. The P-N bridge is necessary to charge the 200nF+ gate capacitance of the brick as quickly as possible.
+
+<p>The controller is just a microcontroller (currently an&nbsp;<a href="http://www.mbed.org/">Mbed</a>, but soon to be an STM32F4). The built-in ADC is used to compare the output voltage to two thresholds, a lower bound and an upper bound. If the output is lower than the lower bound, the micro turns on the high side, and if its higher than the upper bound, it turns on the low side (hysteresis control/delta modulation/bang-bang control/cycle-by-cycle limiting). It remains to be seen whether the naive software-only implementation can track the Tesla coil load quickly enough regulate properly... And finally, pictures of all this in real life:</p>
+
+<a href="images/2011-12-22_04-17-15_75_full.jpg"><img class="bordered" src="images/2011-12-22_04-17-15_75.jpg"></a>
+
+<p><a href="images/2011-12-22_04-14-06_986_full.jpg"><img class="bordered" src="images/2011-12-22_04-14-06_986.jpg"></a></p>
+
+<a href="images/2011-12-22_04-17-19_637_full.jpg"><img class="bordered" src="images/2011-12-22_04-17-19_637.jpg"></a>
+
+<a href="images/2011-12-22_04-17-47_708_full.jpg"><img class="bordered" src="images/2011-12-22_04-17-47_708.jpg"></a>
+
+<a href="images/2011-12-22_04-17-59_271_full.jpg"><img class="bordered" src="images/2011-12-22_04-17-59_271.jpg"></a>
+
+<p>EDIT 3/23/2012: damn I fail at designing RCD snubbers. Schematic updated.</p>
+
+</body>
+</html>

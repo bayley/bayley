@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bremsproject Season 2 - Part 1: New Electronics</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Bremsproject Season 2 - Part 1: New Electronics</h1>
+<p class="date">Wednesday, May 25, 2016</p>
+
+<p>Like many of my colleagues this past semester, I decided it would be fun to build a heavyweight battlebot ("The Dentist") for season 2 of the Battlebots TV show. "The Dentist" involved spinning up a 200KJ energy storage drum, and being as mechanically incompetent as I am, I decided that clearly my contribution to the sport would be some kind of absurd power system involving hundreds of volts and large motors.</p>
+
+<p>I went and bought a few <a href="http://techno-fandom.org/~hobbit/cars/ginv/" target="_blank">Prius inverters</a>&nbsp;and dusted off the old <a href="http://isopack.blogspot.com/p/bremsthesis.html" target="_blank">Bremsthesis</a>&nbsp;bits, and began this year's adventure into turning on someone else's hardware.</p>
+
+<p><b>New boards, better boards</b></p>
+
+<p>Wow, these motors have resolvers on them! So much more convenient than our contraption built out of 3D-printed mounts and analog hall sensors. Even more conveniently, there is a <a href="http://www.analog.com/media/en/technical-documentation/data-sheets/AD2S1200.pdf" target="_blank">rather expensive IC</a> that takes resolver input and outputs quadrature encoder pulses. Rather fortunately, this IC can be sampled from Analog Devices, or purchased from unofficial eBay vendors for about $15.</p>
+
+<p>Implementing the IC using the datasheet notes is fairly straightforward; the only tricky part is getting the output amplifiers right (the sine/cosine generation on the chip itself is the output of a DAC, and is unsuitable for driving a resolver directly):</p>
+
+<a href="images/ad2s1200_full.png"><img class="bordered" src="images/ad2s1200.png"></a>
+
+<p>Layout is a little less straightforward. The following daughtercard works, but has about 1 LSB worth of noise:</p>
+
+<p><a href="images/ecu_full.png"><img class="bordered" src="images/ecu.png"></a>>Board </a>&nbsp;||&nbsp;<a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZMVZVblFyMTA3QXM" target="_blank">Schematic</a></p>
+
+<p>I could probably do better, but who needs 12 bits of position accuracy anyway?</p>
+
+<p>The actual interface board for the Prius module remains largely unchanged in design from last year, the only changes being it uses the Morpho headers and is all surface mount, because hell if I'm using sockets in a combat robot.</p>
+
+<a href="images/ecu_full.png"><img class="bordered" src="images/ecu.png" alt=""></a>
+
+<p><a href="images/ecu_schematic_full.png"><img class="bordered" src="images/ecu_schematic.png" alt=""></a>>Board </a>|| <a href="https://drive.google.com/open?id=0B6Cxa1yH6GKZdkVMZW80VFVMQ3M" target="_blank">Schematic</a></p>
+
+<p><b>New this year! </b>Prius inverter pinouts</p>
+
+<p><b>Pin #<o:p></o:p></b> <b>Name<o:p></o:p></b> <b>Description<o:p></o:p></b> <b>Notes<o:p></o:p></b> 1<o:p></o:p> IGCT<o:p></o:p> Gate drive power in<o:p></o:p> Reverse-protected, ~9-16V<o:p></o:p> 2<o:p></o:p> GIVB<o:p></o:p> Small inverter, current sense V<o:p></o:p> Redundant with GIVA<o:p></o:p> 3<o:p></o:p> GIVA<o:p></o:p> Small inverter, current sense V<o:p></o:p> 50mV/A, zero-centered, isolated<o:p></o:p> 4<o:p></o:p> GIWB<o:p></o:p> Small inverter, current sense W<o:p></o:p> Redundant with GIWA<o:p></o:p> 5<o:p></o:p> GIWA<o:p></o:p> Small inverter, current sense W<o:p></o:p> 50mV/A, zero-centered, isolated<o:p></o:p> 6<o:p></o:p> GWU<o:p></o:p> Small inverter, phase input W<o:p></o:p> Inverting, 12V logic, isolated; no float<o:p></o:p> 7<o:p></o:p> GVU<o:p></o:p> Small inverter, phase input V<o:p></o:p> See above<o:p></o:p> 8<o:p></o:p> GUU<o:p></o:p> Small inverter, phase input U<o:p></o:p> See above<o:p></o:p> 9<o:p></o:p> GIVT<o:p></o:p> Small inverter temperature<o:p></o:p> Unknown behavior, probably ratiometric<o:p></o:p> 10<o:p></o:p> GFIV<o:p></o:p> Small inverter fault indicator<o:p></o:p> Probably open-collector<o:p></o:p> 11<o:p></o:p> GSDN<o:p></o:p> Small inverter ENABLE<o:p></o:p> 12V logic, setting low floats all phases<o:p></o:p> 12<o:p></o:p> MIVT<o:p></o:p> Large inverter temperature<o:p></o:p> Unknown behavior, probably ratiometric<o:p></o:p> 13<o:p></o:p> MFIV<o:p></o:p> Large inverter fault indicator<o:p></o:p> Probably open-collector<o:p></o:p> 14<o:p></o:p> MSDN<o:p></o:p> Large inverter ENABLE<o:p></o:p> 12V logic, setting low floats all phases<o:p></o:p> 15<o:p></o:p> GINV<o:p></o:p> Gate drive power GND<o:p></o:p> Isolated<o:p></o:p> 16<o:p></o:p> MIWA<o:p></o:p> Large inverter, current sense W<o:p></o:p> 25mV/A, zero-centered, isolated<o:p></o:p> 17<o:p></o:p> MIWB<o:p></o:p> Large inverter, current sense W<o:p></o:p> Redundant with MIWA<o:p></o:p> 18<o:p></o:p> MIVA<o:p></o:p> Large inverter, current sense V<o:p></o:p> 25mV/A, zero-centered, isolated<o:p></o:p> 19<o:p></o:p> MIVB<o:p></o:p> Large inverter, current sense V<o:p></o:p> Redundant with MIVA<o:p></o:p> 20<o:p></o:p> NC<o:p></o:p> No connection<o:p></o:p> </p>
+
+<p>21<o:p></o:p> NC<o:p></o:p> No connection<o:p></o:p> </p>
+
+<p>22<o:p></o:p> NC<o:p></o:p> No connection<o:p></o:p> </p>
+
+<p>23<o:p></o:p> MWU<o:p></o:p> Large inverter, phase input U<o:p></o:p> Inverting, 12V logic, isolated; no float<o:p></o:p> 24<o:p></o:p> MWV<o:p></o:p> Large inverter, phase input V<o:p></o:p> See above<o:p></o:p> 25<o:p></o:p> MWW<o:p></o:p> Large inverter, phase input W<o:p></o:p> See above<o:p></o:p> 26<o:p></o:p> VH<o:p></o:p> Bus voltage<o:p></o:p> Ratio not yet determined<o:p></o:p> 27<o:p></o:p> OVH<o:p></o:p> Inverter overvoltage<o:p></o:p> Probably open-collector<o:p></o:p> 28<o:p></o:p> GND<o:p></o:p> Chassis ground<o:p></o:p> Leave unconnected<o:p></o:p> </p>
+
+<p><o:p><b>Power stage notes: </b>Sides are probably CM400 and CM200-class IGBT's. Stock switching freqency is 5KHz; performance becomes rather poor past about 15KHz as internal delays and deadtime introduce severe distortion in synthesized waveforms. Current sensors saturate at 400 and 200A; the power module has fast overcurrent detection set somewhere around there (the entire inverter will automatically float if the phase currents are too high). Diodes are quite small in comparison to the IGBT's, and are probably not rated to full inverter current.</o:p></p>
+
+<p><b>Sleeker firmware</b></p>
+
+<p>Thanks to mostly me, the original Brems-code had bloated to rather ungainly proportions, featuring contexts, event loops, buffers, debuggers, and more classes than should ever be in a two-person microcontroller project. It was time to downsize; conveniently enough, <a href="http://build-its-inprogress.blogspot.com/search/label/HobbyKing%20Cheetah" target="_blank">Ben</a> was working on an encoder-based FOC controller for his robot leg project, so I decided to borrow bits of his code and mix it with my own. The new code is <a href="https://developer.mbed.org/users/bwang/code/foc-ed_in_the_bot_compact/" target="_blank">here</a>.</p>
+
+<p>Tidbits of particular note:</p>
+
+<p>a = new FastPWM(PWMA); b = new FastPWM(PWMB); c = new FastPWM(PWMC);</p>
+
+<p>NVIC_EnableIRQ(TIM1_UP_TIM10_IRQn); //Enable TIM1 IRQ</p>
+
+<p>TIM1-&gt;DIER |= TIM_DIER_UIE; //enable update interrupt TIM1-&gt;CR1 = 0x40; //CMS = 10, interrupt only when counting up TIM1-&gt;CR1 |= TIM_CR1_ARPE; //autoreload on, TIM1-&gt;RCR |= 0x01; //update event once per up/down count of tim1 TIM1-&gt;EGR |= TIM_EGR_UG;</p>
+
+<p>TIM1-&gt;PSC = 0x00; //no prescaler, timer counts up in sync with the peripheral clock TIM1-&gt;ARR = 0x4650; //5 Khz TIM1-&gt;CCER |= ~(TIM_CCER_CC1NP); //Interupt when low side is on. TIM1-&gt;CR1 |= TIM_CR1_CEN;</p>
+
+<p>This snippet of code sets up Timer 1 to run at 5Khz in center-aligned mode; that is, the center points of the switching waveforms when all three channels are off are aligned. This allows us to sample current when none of the phases are switching, hopefully reducing sensor noise. TIM1-&gt;ARR controls the switching frequency; halving its value doubles the switching frequency.</p>
+
+<p>RCC-&gt;APB2ENR |= RCC_APB2ENR_ADC1EN; // clock for ADC1 RCC-&gt;APB2ENR |= RCC_APB2ENR_ADC2EN; // clock for ADC2</p>
+
+<p>ADC-&gt;CCR = 0x00000006; //Regular simultaneous mode, 3 channels</p>
+
+<p>ADC1-&gt;CR2 |= ADC_CR2_ADON; //ADC1 on ADC1-&gt;SQR3 = 0x0000004; //PA_4 as ADC1, sequence 0</p>
+
+<p>ADC2-&gt;CR2 |= ADC_CR2_ADON; //ADC2 ON ADC2-&gt;SQR3 = 0x00000008; //PB_0 as ADC2, sequence 1</p>
+
+<p>GPIOA-&gt;MODER |= (1 &lt;&lt; 8); GPIOA-&gt;MODER |= (1 &lt;&lt; 9); GPIOA-&gt;MODER |= (1 &lt;&lt; 2); GPIOA-&gt;MODER |= (1 &lt;&lt; 3); GPIOA-&gt;MODER |= (1 &lt;&lt; 0); GPIOA-&gt;MODER |= (1 &lt;&lt; 1); GPIOB-&gt;MODER |= (1 &lt;&lt; 0); GPIOB-&gt;MODER |= (1 &lt;&lt; 1); GPIOC-&gt;MODER |= (1 &lt;&lt; 2); GPIOC-&gt;MODER |= (1 &lt;&lt; 3);</p>
+
+<p>This bit configures the ADC's. We are cheating a little here; the ADC's are set up in sequence mode, but the sequences are length 1. Because only two values are necessary for basic operation we don't have to worry about dealing with the sequencing (somewhat useful, as mbed somehow goes and clobbers ADC_EOC flag functionality).</p>
+
+<p>void zero_current(){ &nbsp; &nbsp; for (int i = 0; i &lt; 1000; i++) { &nbsp; &nbsp; &nbsp; &nbsp; ia_supp_offset += (float) (ADC1-&gt;DR); &nbsp; &nbsp; &nbsp; &nbsp; ib_supp_offset += (float) (ADC2-&gt;DR); &nbsp; &nbsp; &nbsp; &nbsp; ADC1-&gt;CR2  |= 0x40000000; &nbsp; &nbsp; &nbsp; &nbsp; wait_us(100); &nbsp; &nbsp; } &nbsp; &nbsp; ia_supp_offset /= 1000.0f; &nbsp; &nbsp; ib_supp_offset /= 1000.0f; &nbsp; &nbsp; ia_supp_offset = ia_supp_offset / 4096.0f * AVDD - I_OFFSET; &nbsp; &nbsp; ib_supp_offset = ib_supp_offset / 4096.0f * AVDD - I_OFFSET; }</p>
+
+<p>This function tries to compute an additional offset (caused by sensor drift, etc.) every time the controller resets; this is in addition to any measured calibration errors caused by resistor inaccuracies or AVDD error.</p>
+
+<p>p = pos.GetElecPosition() - POS_OFFSET; if (p &lt; 0) p += 2 * PI;</p>
+
+<p>float sin_p = sinf(p); float cos_p = cosf(p);</p>
+
+<p>ia = ((float) adval1 / 4096.0f * AVDD - I_OFFSET - ia_supp_offset) / I_SCALE; ib = ((float) adval2 / 4096.0f * AVDD - I_OFFSET - ib_supp_offset) / I_SCALE; ic = -ia - ib;</p>
+
+<p>float u = CURRENT_U; float v = CURRENT_V;</p>
+
+<p>alpha = u; beta = 1 / sqrtf(3.0f) * u + 2 / sqrtf(3.0f) * v;</p>
+
+<p>d = alpha * cos_p - beta * sin_p; q = -alpha * sin_p - beta * cos_p;</p>
+
+<p>float d_err = d_ref - d; float q_err = q_ref - q;</p>
+
+<p>d_integral += d_err * KI; q_integral += q_err * KI;</p>
+
+<p>if (q_integral &gt; INTEGRAL_MAX) q_integral = INTEGRAL_MAX; if (d_integral &gt; INTEGRAL_MAX) d_integral = INTEGRAL_MAX; if (q_integral &lt; -INTEGRAL_MAX) q_integral = -INTEGRAL_MAX; if (d_integral &lt; -INTEGRAL_MAX) d_integral = -INTEGRAL_MAX; vd = KP * d_err + d_integral; vq = KP * q_err + q_integral; if (vd &lt; -1.0f) vd = -1.0f; if (vd &gt; 1.0f) vd = 1.0f; if (vq &lt; -1.0f) vq = -1.0f; if (vq &gt; 1.0f) vq = 1.0f;</p>
+
+<p>This is the juicy stuff that actually closes the d and q current loops. POS_OFFSET is a sensor offset measured by aligning the motor to the d-axis (phase A high, phases B and C low).</p>
+
+<p>The rest of the code should be fairly self-explanatory; the mbed project should run out of the box on a Nucleo-F446RE.</p>
+</body>
+</html>

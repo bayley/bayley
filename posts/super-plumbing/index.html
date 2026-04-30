@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Plumbing</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Super Plumbing</h1>
+<p class="date">Sunday, August 13, 2017</p>
+
+<p>The <a href="../new-go-kart/index.html">cadet racing kart chassis</a> we were working with had no front brakes. This was a problem, because our stopping power was already traction-limited at the rear wheels, and more time spent stopping meant less time accelerating.</p>
+
+<p><a href="https://www.amazon.com/FRONT-KART-BRAKE-ROTORS-CALIPERS/dp/B00MNL2PLG">Front brake conversion kits</a>&nbsp;exist, but are rather expensive. Undaunted, we bought some <a href="http://www.ebay.com/itm/New-Front-Left-Brake-Caliper-for-120cc-150cc-Go-kart-ATV-Quad/181617248558?ssPageName=STRK%3AMEBIDX%3AIT&amp;_trksid=p2057872.m2749.l2649">generic moped calipers</a>, proclaiming that "we'll figure out a way to mount them".</p>
+
+<p>Ben came up with a pretty good way to mount them:</p>
+
+<a href="images/DSC02433_full.JPG"><img class="bordered" src="images/DSC02433.JPG"></a>
+
+<a href="images/DSC02437_full.JPG"><img class="bordered" src="images/DSC02437.JPG"></a>
+
+<p>The stock direct spindle mount front wheels were replaced with a set of hub-mount rear wheels, and new hubs with 17mm bearings were made to mount them to the spindles. The arm that holds the caliper is centered using the precision-machined spindle shaft (which is the only precision surface in the kingpin assembly). Finally, a cross-piece is made which bolts to the arm and prevents it from rotating around the spindle.</p>
+
+<p>Everything was made on the MITERS CNC (a mid-90's Dyna-Myte converted to LinuxCNC), and the mounts worked great.</p>
+
+<p>The next step was to fill the brakes. Initial attempts were made to drive the two front calipers and the rear caliper (which had two pistons) using a single master cylinder:</p>
+
+<p><a href="images/DSC02434_full.JPG"><img class="bordered" src="images/DSC02434.JPG"></a>><p class="caption">Nope</p>></p>
+
+<p>This proved to be exceedingly unsuccessful; not only did the master cylinder have borderline displacement to drive four pistons, getting the air out of the loop and matching the piston travels proved to be nearly impossible. A day and a half into the ordeal, standards were lowered, and we decided to run the front and rear brakes off separate master cylinders actuated by a single pedal.</p>
+
+<p>A word on the hoses: moped calipers take banjo bolts (hollow bolts sealed with crush washers). We used <a href="https://www.summitracing.com/parts/EAR-63010216ERL">Earl's Performance braided lines</a>&nbsp;to turn these into -3AN flares:</p>
+
+<a href="images/DSC02435_full.JPG"><img class="bordered" src="images/DSC02435.JPG"></a>
+
+<p>&nbsp;These connect to a 1/8" NPT tee:</p>
+
+<a href="images/Untitled%252520design%252520%25281%2529_1_full.png"><img class="bordered" src="images/Untitled%252520design%252520%25281%2529_1.png"></a>
+
+<p>The third arm of the tee is fitted with an NPT-to-compression adapter, which then goes to the master cylinder. A very unconventional setup, as compression fittings are not typically rated to brake line pressures. Go-karts get away with it with a combination of low pressures (hundreds, instead of thousands, of PSI) and short maintenance cycles (typically a couple dozen hours of runtime per season).</p>
+</body>
+</html>

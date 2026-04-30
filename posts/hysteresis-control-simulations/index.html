@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hysteresis Control Simulations</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Hysteresis Control Simulations</h1>
+<p class="date">Saturday, January 7, 2012</p>
+
+<p>Teravolt pointed out the existence of&nbsp;<a href="http://cds.linear.com/docs/Datasheet/1041fa.pdf" target="_blank">an excellent chip</a>&nbsp;on&nbsp;<a href="http://4hv.org/e107_plugins/forum/forum_viewtopic.php?130760" target="_blank">4HV</a>&nbsp;- the LTC1041 is a complete bang-bang controller in a cute little 8-pin DIP package. It can only sample at 10KHz, but 10KHz should be plenty given we're trying to pass a 100Hz waveform through the modulator. And happily, the chip is from Linear, which means LTSpice has a built-in model for it.</p>
+
+<p>1/2 ohm load, near-zero deadband:</p>
+
+<a href="images/bucktroller-05-05_full.png"><img class="bordered" src="images/bucktroller-05-05.png"></a>1/2 ohm load, 100 mV deadband. Notice the decreased switching frequency:
+
+<a href="images/bucktroller-05-100_full.png"><img class="bordered" src="images/bucktroller-05-100.png"></a>5 ohm load, small deadband. Now the change in the integrator formed by the output filter and load decreases the frequency:
+
+<a href="images/bucktroller-5-05_full.png"><img class="bordered" src="images/bucktroller-5-05.png"></a>The switching frequency depends on the load - the more we load the output, the faster the converter switches and the smaller the ripple becomes.
+
+<p>Inductor and capacitor currents (green is the capacitor current):</p>
+
+<a href="images/lc1_full.png"><img class="bordered" src="images/lc1.png"></a>
+
+<p>Same, but with smaller L. The output (red) is still acceptable, but now the capacitor ripple current is horrendous. The tradeoff between L and C essentially boils down to that - how much ripple can your capacitor tolerate? Smaller inductors are less lossy, but capacitors that can handle 100+ amps of ripple are bulky and expensive.</p>
+
+<a href="images/lc2_full.png"><img class="bordered" src="images/lc2.png"></a>
+
+<p>UPDATE: 4HV worked its magic as usual, and told me to put a feed-forward capacitor in parallel with the upper resistor of the divider. This worked very well, as it forces the controller to switch at higher frequencies.</p>
+
+<p>LTSpice file is <a href="http://web.mit.edu/bayleyw/www/eagleandspice/bucktroller.asc" target="_blank">here</a> if you want to play with it; Eagle symbol for the LTC1041&nbsp;<a href="http://web.mit.edu/bayleyw/www/eagleandspice/ltc1041.lbr" target="_blank">here</a>.</p>
+
+<p>Good morning! And, good night!</p>
+</body>
+</html>

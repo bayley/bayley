@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miscellaneous oneTesla fluff</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Miscellaneous oneTesla fluff</h1>
+<p class="date">Saturday, September 29, 2012</p>
+
+<p>Several people on the internet are attempting to replicate my work, so I guess I should make a consolidated blog post about oneTesla...</p>
+
+<p>Firstly, random construction tips:</p>
+
+<ul>
+
+<p><li>Ground, ground, ground. It is absolutely essential that your secondary have a good ground; either a (good) mains ground, or a stake pounded several feet into the earth. Otherwise the driver (and other nearby electronics) will go berserk.</li> <li>Don't plug the thing into a GFI outlet.</li> <li>Don't get creative with the IGBT models; FGH60N60SMD's are currently $1.83 on Arrow, and are really the only transistors fast enough to comfortably drive a coil at 300KHz in musical duty.</li> <li>Keep your resonant frequency between 200 and 350KHz. Too low, and the tank capacitor will overvolt. Too high, and the inverter will suffer from excessive switching losses. Of course, you could always go lower and use an external tank cap.</li> <li>FOR THE LOVE OF TAYLOR SWIFT make sure the gate drive transformer is phased correctly; no amount of fuses will prevent your bridge from being destroyed if it shoots through with 50J in the bus capacitors.</li> <li>Use a variac if you have one.</li> </ul></p>
+
+<p>Secondly, interrupters: there's a couple of Kramnik's MIDI interrupter boards floating around. If you would like to beta test it, drop me a message privately (preferably on 4HV, the project thread is&nbsp;<a href="http://4hv.org/e107_plugins/forum/forum_viewtopic.php?139829.0" target="_blank">here</a>) and we'll work something out. The board file for the interrupter is&nbsp;<a href="http://web.mit.edu/bayleyw/www/eagleandspice/interrupter.brd" target="_blank">[here]</a>; contact me for the polyphonic code since it isn't quite ready for public consumption yet.</p>
+
+<p>Next, there's a semi-comprehensive troubleshooting guide&nbsp;<a href="https://docs.google.com/document/d/1zOZrBw9ODOZdki88ERrUcnq3I1OQgaADRrNxjrrtCds/edit" target="_blank">[here]</a>; please use it and give me feedback!</p>
+
+<p>Finally, oneTesla is going commercial! Expect a Kickstarter and a full kit available in a couple months at the latest; the kit will have everything you need to construct the coil and polyphonic interrupter, and hopefully will be cheap and beginner friendly. Coiling will be brought to the masses! Be afraid...</p>
+
+<p>I'll end with a photo, courtesy of Gao Guangyuan ("loneoceans"):</p>
+
+<p><a href="images/onetesla_full.jpg"><img class="bordered" src="images/onetesla.jpg" alt=""></a>><p class="caption">Serious business...also, GGY you're so good at taking coil photos!</p>></p>
+
+</body>
+</html>

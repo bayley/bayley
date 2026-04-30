@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go-Kart plumbing</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Go-Kart plumbing</h1>
+<p class="date">Monday, August 7, 2017</p>
+
+<p>Plumbing is hard. That's probably why plumbers get paid more than some engineers, and why Mario can jump so far. Sadly the go-kart has both watercooling and hydraulic brakes (plus lots of wires, which are pretty much plumbing for electrons), so there was a lot more plumbing involved than I cared to deal with...</p>
+
+<a href="images/DSC02373_full.JPG"><img class="bordered" src="images/DSC02373.JPG"></a>
+
+<p>The loop is built out of PC-style cooling components. Cold water exits the radiator, flows through the inverter block and then through the motors before returning to the reservoir and pump.</p>
+
+<a href="images/DSC02367_full.JPG"><img class="bordered" src="images/DSC02367.JPG"></a>
+
+<p>The reservoir is a <a href="http://www.swiftech.com/mcresmicrorev2reservoir.aspx">Swiftech MCRES Micro</a>&nbsp;Its main purpose is to facilitate filling by acting as a source of water when the bubbles are pumped out. It doesn't actually store water for operation (evaporation rates are low), but without it, filling the loop is pretty much impossible.</p>
+
+<a href="images/DSC02369_full.JPG"><img class="bordered" src="images/DSC02369.JPG"></a>
+
+<p>The pump is a <a href="http://www.swiftech.com/mcp350.aspx">Swiftech MCP350-style</a> unit pulled from a watercooled PowerMac G5. We were able to coax this one into turning on by pulling three of the wires (the rightmost three in the picture above) to&nbsp;+12V and one to ground, but I think the G5 pinout has varied over the years.</p>
+
+<a href="images/DSC02372_full.JPG"><img class="bordered" src="images/DSC02372.JPG"></a>
+
+<p>The radiator is a standard-thickness 240mm one, pulled from some unknown piece of lab equipment (but also easily purchasable from your favorite computer vendor). We were having trouble with the screw mounts shaking loose on the road (the radiator doesn't have real holes in it, just sheet metal). We replaced them with zip-ties, which have worked great since.</p>
+
+<a href="images/DSC02371_full.JPG"><img class="bordered" src="images/DSC02371.JPG"></a>
+
+<p>The fans are <a href="https://www.ebay.com/sch/i.html?_odkw=0kp847&amp;_osacat=0&amp;_from=R40&amp;_trksid=p2045573.m570.l1313.TR0.TRC0.H0.Xt5400+hard+drive+fan.TRS0&amp;_nkw=t5400+hard+drive+fan&amp;_sacat=0">Dell Precision T5400 hard drive fans</a>. They are much higher flow than a standard 120mm fan, but not loud enough to be annoying. Cheap too, under $10 a piece shipped from various eBay vendors.</p>
+
+<p>The radiator is mounted between the driver's legs (under the steering wheel) with the fans pulling air through it and exhausting towards the rear of the kart. This allows the motion of the kart to provide some cooling assistance. We had a choice of mounting the radiator, inverter, or battery there, and the radiator was by far the safest.</p>
+
+<a href="images/waterblock_full.PNG"><img class="bordered" src="images/waterblock.PNG"></a>
+
+<p>The waterblock was made from a 8x12x1/2" piece of aluminum on a manual milling machine. No design went into the channel; the O-ring groove depth was selected using <a href="http://www.row-inc.com/sizes.html">this chart</a>, and groove width was done with the nearest available end mill, which worked out pretty well (the O-ring is quite squishy, so the widths don't need to be exact).</p>
+
+<a href="images/DSC02370_full.JPG"><img class="bordered" src="images/DSC02370.JPG"></a>
+
+<p>The block was fitted with G-1/4" rotatable computer fittings. These seem to hold up to loop pressure alright, though screwing the BSPP thread into the NPT tapered thread proved quite the challenge (but doable). The rotary fittings made routing the tubing <i>much </i>easier.</p>
+
+<p>The thicker tubing is <a href="http://www.microcenter.com/product/406880/PrimoFlex_3-8_(10_mm)__x_1-2_(13_mm)_Advanced_LRT_Tubing_10_ft_-_Crystal_Clear">PrimoChill PrimoFlex</a>. This stuff is expensive, but boy oh boy, it's worth it - super supple and able to make sharp bends without kinking. With a little bit of heat-gunning it also stretches nicely over the HSG fittings.</p>
+
+<p>Overall it is remarkable how much heat the little Swiftech pump and 240mm radiator can move. Or not - a single 240 is easily good for a 300W GPU and 150W CPU under continuous duty with dinky little low-noise fans; the Dell blowers and natural go-kart airflow should be good for a solid 1KW+, and while the peak dissipation of the go-kart is high (each motor, stalled, is 3KW), the average dissipation on short courses is low.</p>
+</body>
+</html>

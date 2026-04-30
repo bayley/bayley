@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image a DLP down through a microscope objective and look at it with a camera through the same objective</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Image a DLP down through a microscope objective and look at it with a camera through the same objective</h1>
+<p class="date">Sunday, March 20, 2022</p>
+
+<img class="bordered" src="images/AVvXsEhPJQPXmA1hh9Tg06aeGu2AeBvrqTNBlYuoIHyqNeBdpgSl3lHyaojVoL_NZz_U4dpXepB_mN4bWHYTvLGSAZoAhRB_GomrykqvIi_G4WmDRDG3R9roZk8s5cPSD2Kcn2MfbZ0gWshg9UTC3khH-AhfxgAkqSzcIpLvdjXKWMpssSPcxJ1fPs5kWxEQ=s1600.png" alt="">
+
+<p>For some reason it's taken me a while to actually do this, but its easy to expose high resolution film or resist with a DLP. All you need is a camera, a beam splitter, a DLP, and some microscope parts.<img class="bordered" src="images/AVvXsEh1bTdL1kgCaCM1rYVLhFvQ2h07CUYfMbO03xORXpGHnGOHYHuz_hSzXZ47vofu5u8IPZkTR57smS2Q-GAw8bpZCmYFUsPGxXTFQPfr9mKLCUBAE55OKIvXDMd9TcdSgT4nl_BsuN1ar2bdbLzfBr4DElx10hDLQbnKzi2-QeFyTw9TEAKfaDGOocQx=s1600.png" alt=""></p>
+
+<p>The DLP is an ordinary DLP projector with the lens removed - I used a TI dev kit because the firmware offers nice features like "disable the LEDs" which can be used to, for example, replace the blue LED with a violet one for exposing resist. Unless you have a really exotic objective it is probably best to use a g-line (430nm) LED rather than a 405nm LED - the 430nm parts are hard to find but objectives will be quite dispersive in the far violet unless they are specifically designed to be apochromatic from violet to red. Your best bet is probably to leave the green LED in place for focusing and replace the blue LED with a violet one. A regular pico-projector will work just fine, but is less convenient to work with. You do save about $800 at current street prices though.</p>
+
+<p>The light from the DLP reflects off a beam splitter and passes through the tube lens, which is just a 200mm a(po)chromat. A 200mm doublet would probably work fine here, but you can get better corner performance from a triplet or a quadruplet - the DLP&nbsp;is not very large though, so it might not matter.&nbsp; The tube lens collimates the light and sends it down the microscope objective, which focuses it on the target.</p>
+
+<p>The camera looks down the other beam splitter path and sees the light scattered off the target. Unfortunately, this technique only works with optically smooth targets - otherwise, the camera sees the surface texture of the target and not the imaged patterns displayed on the DLP.</p>
+
+<p><img class="bordered" src="images/AVvXsEgSnfte-ZmGzflw1bnbnZ2srXGUBg43xxwKsDQrBOiZIH5Xnxsdd7SQff0sAeMefauLP-Dao1wfOWpXhcs9kz49zexmgdfhIqiYS-AlzpnJUEA3NbjS1rNnRPjwgLArxr3DEcloSLcw4O8S4NSMTVTHBs3qxNdNPgIpnJVN6jKl9aChze-cHKakMgT9=s1600.png" alt=""> Parfocalizing the camera and the DLP is easier than it seems - the object side of the tube lens is something like f/50 so the depth of field is very large. Roughly speaking, there is only a small range of distances where the the objective comes into focus at all. Either by reading the datasheet or by trial and error it is possible to roughly set the backfocus, then the camera and target position are adjusted for best focus. Once a starting position is found, the backfocus can be adjusted to minimize spherical aberration (microscope objectives gain some spherical aberration if the conjugates aren't the right ones).<p>The pixel scale in the capture is 560nm/pixel, so the Windows clock is only a few microns long. Performance is as expected but it is always entertaining to use the Windows desktop on a 1mm wide screen :)</p>
+</body>
+</html>

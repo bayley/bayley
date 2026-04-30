@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>'unitepower.com' 48V 1800W brushless motor teardown</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>'unitepower.com' 48V 1800W brushless motor teardown</h1>
+<p class="date">Thursday, January 24, 2019</p>
+
+<a href="images/unitepower_full.jpg"><img class="bordered" src="images/unitepower.jpg"></a>
+
+<p>A friend recently acquired a '1800W 48V' brushless scooter motor and I decided to have a look inside, ostensibly for the purpose of doing thermal testing.</p>
+
+<a href="images/DSC_1522_full.jpg"><img class="bordered" src="images/DSC_1522.jpg"></a>
+
+<a href="images/DSC_1518_full.jpg"><img class="bordered" src="images/DSC_1518.jpg"></a>
+
+<a href="images/DSC_1526_full.jpg"><img class="bordered" src="images/DSC_1526.jpg"></a>
+
+<p>The rotor measures 63mm (diameter) by 73mm (stack height). This gives an air-gap-area*radius metric of 289 cm^3, which is not too shabby; for comparison, the Sonata HSG, which is a 60Nm motor, is 415 cm^3. The laminations are about .56mm thick, which is not great for high speed performance and is probably a huge reason why these motors are <a href="https://drive.google.com/file/d/0B2x3Di8kVjT3ZWs0OF9uWDRDY1E/view">not very efficient</a>.</p>
+
+<a href="images/DSC_1528_full.jpg"><img class="bordered" src="images/DSC_1528.jpg"></a>
+
+<a href="images/DSC_1532_full.jpg"><img class="bordered" src="images/DSC_1532.jpg"></a>
+
+<a href="images/DSC_1533_full.jpg"><img class="bordered" src="images/DSC_1533.jpg"></a>
+
+<p>The stator is surprisingly well-made. The fill factor is OK, and the concentrated windings mean there aren't a ton of end-turn copper losses. The stator also has a pretty high iron-to-copper ratio, which is good for peak torque and not good for efficiency. The large volume of iron in the stator is probably another contributor to the high losses - at peak efficiency, copper losses are less than half of the total losses.</p>
+
+<p>The motor has hall sensors, installed using the standard in-the-slots technique:</p>
+
+<a href="images/DSC_1534_full.jpg"><img class="bordered" src="images/DSC_1534.jpg"></a>
+
+<p>The housing is mediocre. The end caps are cast aluminum, and the stator is pressed into a piece of steel tube, which adds quite a bit of weight. The motor is also much longer than it needs to be - out of the 177mm of total length, only 72mm contribute to torque production.</p>
+
+<p><b>Motor specifications:</b></p>
+<p>Type: Surface PM machine Pole Pairs: 3 Resistance (line-to-line): 73 mOhms Inductance (line-to-line): .415 mH Flux linkage [derived]: 0.036 Vs</p>
+
+<p>Back EMF:</p>
+
+<a href="images/DS1Z_QuickPrint13_full.png"><img class="bordered" src="images/DS1Z_QuickPrint13.png"></a>
+
+<p>Full of harmonics, but reasonably sinusoidal.</p>
+
+<p><b>Thermal testing:</b></p>
+<p>Thermal testing was done by passing DC current through a pair of phases while watching the temperature of the end turns with a Flir A65 thermal camera. We initially set a temperature cutoff of 110C, but backed down to 95C after noticing some degradation in the either the enamel or epoxy in the stator at around 100C (this is pretty terrible; good wire can operate at 200C!).</p>
+
+<p>Performance with no additional cooling proved to be rather poor; at 28A (which is the RMS current at 40 peak phase amps), the stator hit 95C and started overheating.</p>
+
+<p>Performance with active cooling (a Sunon PMB1297PYBX-AY 12V blower) proved to be much better; we were able to achieve 33Arms (46 peak amps) with a stator temperature that stabilized at around 90C.</p>
+
+<p>Note that this is a best-case operating scenario; at stall, there are no iron losses. Further testing at speed is planned for a later date.</p>
+
+<p><b>Conclusion:</b></p>
+<p>This is "a lot of motor" - it can produce huge amounts of peak torque. Unfortunately, terrible efficiency, non-existent high-speed performance, and a dubiously low temperature cutoff all serve to severely limit its applications. Even for its advertised application (small electric scooters) it is a poor choice, as 70% peak efficiency means around 20% of the battery pack is wasted (versus a 90% efficient machine). These motors are very close to being good - better wire and thinner laminations, both of which wouldn't drastically increase costs, would go a long way to making them more useful. Maybe in the future, we will see an updated version with these improvements, but for now, I would steer away from these motors.</p>
+</body>
+</html>

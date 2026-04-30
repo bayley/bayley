@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyundai Sonata Hybrid battery pack teardown</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Hyundai Sonata Hybrid battery pack teardown</h1>
+<p class="date">Friday, August 4, 2017</p>
+
+<a href="images/DSC02308_full.jpg"><img class="bordered" src="images/DSC02308.jpg"></a>
+
+<p>We (Ben, Charles, Dane, myself) &nbsp;recently acquired a 2011 Hyundai Sonata battery pack to go with our Prius parts and Hyundai Sonata motors. The voltage (270V nominal) and capacity (1.4KWh) looked promising for medium-sized vehicles, the power capabilities were rather high (almost 60KW, according to INL), and the price was exceptional ($260 from LKQ for a 'B' grade one, $350 for an 'A' grade one).</p>
+
+<p>Idaho National Laboratory had done some testing on the battery as part of the DOE AVTA program. The full report is <a href="https://avt.inl.gov/sites/default/files/pdf/hev/batterysonata4932.pdf">here</a>, but the gist of it is:</p>
+
+<ul>
+
+<p><li>72S 'Lithium Polymer' (3.75V nominal, 4.2V max)</li> <li>5.3Ah (1.4KWh) capacity</li> <li>400mohm pack resistance, ~5mohm per cell</li> <li>60KW peak source (at full charge, 40C), 46KW peak sink (at full empty, 30C)</li> <li>46KW average source (30C), 30KW average sink (20C)</li> </ul></p>
+
+<p>5mohm on a 5.3Ah cell is not bad, on par with the best ("60C") R/C batteries on the market. The complete pack was rather heavy, but hopefully we could shed half or more of that weight by removing the steel armor. Without further ado, let's dig in!</p>
+
+<a href="images/DSC02309_full.jpg"><img class="bordered" src="images/DSC02309.jpg"></a>
+
+<a href="images/DSC02310_full.jpg"><img class="bordered" src="images/DSC02310.jpg"></a>
+
+<p>The first thing everyone seems to notice: the enormous blower cooling the pack. Hyundai is very proud of its air-cooled pack design, and boy is that a mighty blower. I wasn't personally interested in the fan, but it could be useful for long-term traction duty.</p>
+
+<a href="images/DSC02314_full.jpg"><img class="bordered" src="images/DSC02314.jpg"></a>
+
+<p>Ignoring several ominous warnings and removing the HV safety cover, we are greeted by the contactor assembly (more on that later), and...</p>
+
+<a href="images/DSC02315_full.jpg"><img class="bordered" src="images/DSC02315.jpg"></a>
+
+<p>...the BMS! This one is interesting enough that we'll investigate more at the end of the post.</p>
+
+<p>Moving on, lifting the main cover off the pack reveals the guts of the battery:</p>
+
+<a href="images/DSC02326_full.jpg"><img class="bordered" src="images/DSC02326.jpg"></a>
+
+<p>It's hard to tell from the photo, but the big silver bars (two on top, one underneath the modules) hold the pack in compression via the end-plates, which are padded with high-density foam.</p>
+
+<a href="images/DSC02325_full.jpg"><img class="bordered" src="images/DSC02325.jpg"></a>
+
+<p>The modules bear a 'GreenPower' label; there are several power companies going by that name, but none of them seem to make hybrid batteries.</p>
+
+<p>Removing a few dozen screws and unplugging the balance connectors liberates the modules. Not shown: make sure to remove the safety disconnect before servicing the pack internals!</p>
+
+<a href="images/DSC02343_full.jpg"><img class="bordered" src="images/DSC02343.jpg"></a>
+
+<p> The modules are conveniently sized; each one is 8S/5.3Ah and weighs a hair over 2.5kg (2.6, to be exact). Sadly there is a whole lot of empty space in each module, presumably for airflow, and as a result energy density is quite poor.</p>
+
+<p>Moving on to the contactor box, undoing a large number of plastic snaps reveals two adorable little 400VDC/80A contactors:</p>
+
+<a href="images/DSC02357_full.jpg"><img class="bordered" src="images/DSC02357.jpg"></a>
+
+<a href="images/DSC02361_full.jpg"><img class="bordered" src="images/DSC02361.jpg"></a>
+
+<p>I have no idea how they get 35KW through an 80A contactor...</p>
+
+<p><b>A Detour: the BMS</b></p>
+
+<p> The BMS is remarkably straightforward inside - in fact, entirely made of off-the-shelf components.</p>
+
+<a href="images/DSC02354_full.jpg"><img class="bordered" src="images/DSC02354.jpg"></a>
+
+<a href="images/DSC02355_full.jpg"><img class="bordered" src="images/DSC02355.jpg"></a>
+
+<p>The big IC is a <a href="http://www.mouser.com/ProductDetail/Infineon-Technologies/SAK-XC167CI-32F40F-BB-A/?qs=xJhywenBp6advJWDQ4sU0g%3D%3D">microcontroller</a>. The good news? It has a datasheet! The bad? It is some sort of godforsaken Infineon part, built on a custom uArch and costing $22</p>
+
+<p>Come on guys, how hard is it to use an ARM?</p>
+
+<p> The actual balancing assemblies are built around the <a href="http://cds.linear.com/docs/en/datasheet/68021fa.pdf">LTC6802</a>&nbsp;stackable battery monitor. Each chip monitors its own module, resulting in nine chips daisy-chained into each other.&nbsp;</p>
+
+<p>Communication across the LV/HV isolation barrier happens via a pair of &nbsp;Texas Instruments <a href="http://www.ti.com/lit/ds/symlink/iso7241c-q1.pdf">ISO7241C</a>&nbsp;digital isolators, powered by a pair of 1W board-mount DC-DC converters made by Mornsun (I've never heard of them? Have you?). These seem to be clones of the popular CUI 1W modules.</p>
+
+<p>The strange-looking package above the micro is an Infineon <a href="https://www.infineon.com/dgdl/Infineon-TLE6220GP-DS-v02_02-en.pdf?fileId=db3a30431b3e89eb011bb6330f97065c">TLE6220</a>&nbsp;- some sort of SPI-controlled switch for controlling the precharge and main contactors.</p>
+
+<p><b>THE VERDICT</b></p>
+
+<p> The good:</p>
+
+
+
+<ul>
+
+<p><li>Rather low ESR and high discharge ratings - 40C peak for 10s is about as good as anything gets.</li> <li>Convenient packaging; modules are a reasonable voltage and capacity and constrain the prismatics to some extent, requiring only a simple external clamp to maintain compression.</li> <li>BMS is built out of off-the-shelf components, giving some hope for reverse-engineering and/or reprogramming.</li> <li>Very cheap; the equivalent pack from a Chinese hobby vendor would be well over a thousand dollars.</li> </ul></p>
+
+<p>The bad:</p>
+
+
+
+<ul>
+
+<p><li>Very poor energy density, a quarter that of a standard LiPo and half that of a bare A123 pack.</li> <li>Can't reach 48V nominal using the modules.</li> </ul></p>
+
+<p>Overall, not a pack for battlebots or flying things, but for weight-insensitive applications the price, power, and convenience pretty much can't be beat as of now (early 2017).</p>
+</body>
+</html>

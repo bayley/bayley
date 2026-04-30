@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>oneTesla</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>oneTesla</h1>
+<p class="date">Saturday, May 26, 2012</p>
+
+<p>Update 11/7/2013: oneTesla has gained a life of its own and transcended to a new plane of existence! You can get a kit for one&nbsp;<a href="http://onetesla.com/" target="_blank">here</a>.</p>
+
+<p>oneTesla is&nbsp;a small DRSSTC with the entire driver (tank cap, voltage doubler, bridge, and logic) all on one PCB. Tech specs:</p>
+
+<ul>
+
+<p><li>Inverter: half-bridge of FGH40N60SMDF IGBT's</li> <li>Tank capacitor: CDE940C30S68K-F, 0.068 uF@3KV</li> <li>Primary: 4.5 turns of 14 AWG on a 3.5" PVC former</li> <li>Secondary: 2.5x7", 36 AWG with a 2x7" topload. Resonant frequency is ~320KHz</li> </ul></p>
+
+<p><a href="images/ntesla-sch_full.png"><img class="bordered" src="images/ntesla-sch.png"></a>><p class="caption">200Apk, 270V bus, 40 uS ON@200BPS, 60VA out of the wall. Sparks are ~6" long</p>></p>
+
+<p>The interrupter lives in a separate box, and is coupled into the driver with coaxial cable. This works OK, though there are still some noise issues that cause the pulsewidth to fluctuate.</p>
+
+<p>Schematic:</p>
+
+<a href="images/ntesla-sch_full.png"><img class="bordered" src="images/ntesla-sch.png" alt=""></a>
+
+<p>Get the Eagle board files<span &nbsp;</span>[<a href="http://web.mit.edu/bayleyw/www/eagleandspice/nTesla.zip" target="_blank">here</a>]&nbsp;if you want to make one...its not quite perfectly reliable yet (in particular, it probably needs a optoisolated interrupter), but it does 6 or 7 inches at 100W fine. If you're incredibly lazy, the DigiKey order for the most of the components (not the 40N60's), is [<a href="http://web.mit.edu/bayleyw/www/notes/oneteslaorder.txt" target="_blank">here</a>]</p>
+
+<p> Crappy phone video:</p>
+
+<iframe allowfullscreen="allowfullscreen" frameborder="0" height="266" mozallowfullscreen="mozallowfullscreen" src="https://www.youtube.com/embed/U_aBUcZ47Uw?feature=player_embedded" webkitallowfullscreen="webkitallowfullscreen" width="320"></iframe>
+
+<p>class="" Random photos:</p>
+
+<p><a href="images/2012-02-17_16-26-57_785_full.jpg"><img class="bordered" src="images/2012-02-17_16-26-57_785.jpg" alt=""></a>><p class="caption">Board ready to etch</p>></p>
+
+<p><a href="images/2012-05-19_18-59-41_879_full.jpg"><img class="bordered" src="images/2012-05-19_18-59-41_879.jpg" alt=""></a>><p class="caption">Primary current</p>></p>
+
+<p><a href="images/2012-05-20_01-47-29_650_full.jpg"><img class="bordered" src="images/2012-05-20_01-47-29_650.jpg" alt=""></a>><p class="caption">Assembled board</p>></p>
+
+<p><a href="images/2012-05-22_00-39-07_913_full.jpg"><img class="bordered" src="images/2012-05-22_00-39-07_913.jpg" alt=""></a>><p class="caption">Blindingly bright blue lights </p>></p>
+</body>
+</html>

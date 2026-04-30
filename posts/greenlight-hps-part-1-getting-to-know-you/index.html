@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenlight HPS Part 1: Getting to Know You</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Greenlight HPS Part 1: Getting to Know You</h1>
+<p class="date">Sunday, October 5, 2014</p>
+
+<p>This particular story starts a year ago, on a cold night in February 2013. I had recently acquired a classic Laserscope KTP/YAG system off of eBay, and I think we (my friend <a href="http://krazerlasers.com/" target="_blank">Peter</a>&nbsp;and I) had just gotten the thing to turn on after disassembling it entirely for transport. We were browsing all the overpriced Laserscopes on eBay (the going price of a surplus KTP/YAG was sub-$1000 at the time, and there were a whole bunch of fancy new-model ones that were between $2-6K) when we noticed a couple things:</p>
+
+<ul>
+
+<p><li>The new Laserscopes were marketed as "Greenlight HPS" and were manufactured by a company named AMS. Presumably AMS had bought out Laserscope sometime in '07.</li> <li>The "Greenlight HPS"was a 120W system, significantly more than the 40W the KTP/YAG was rated for.</li> </ul></p>
+
+<p>The latter was not too exciting; the Greenlight PV (which was known to the hobbyist community) was an 80W lamp-pumped system that pulled 50A@220V. Then we noticed the line requirement sticker on the back of the laser in one of the eBay listings:</p>
+
+<a href="images/$T2eC16Z,!yME9s5qHsl,BQ9c07Hi5!~~60_57_full.JPG"><img class="bordered" src="images/$T2eC16Z,!yME9s5qHsl,BQ9c07Hi5!~~60_57.JPG" alt=""></a>
+<p>See that? 120W of green out of a 20A 220V <i>single phase</i>&nbsp;outlet - 50% more power than the PV at under half the power draw. We had a hunch that this might be a DPSS laser, and fortunately, AMS's website <a href="http://www.amsgreenlight.com/HPS_product_information_specs.html" target="_blank">quickly confirmed that</a>.</p>
+
+<p>We were lucky - there was a unit on eBay for $1800 that was throwing error 611. The very sparse operator's manual (intended for doctors and other end-users) indicated that error class 600 was a chiller error, so we figured that the chances that the laser was repairable was high. We also learned a few other things:</p>
+
+
+
+<ol>
+
+<p><li>The HPS has encrypted smart cards which encode the usage of each fiber. This presumably allows AMS to sell more fibers; each fiber will only operate for 120 min or 250kJ (whichever comes first) before needing to be replaced.</li> <li>Unlike the KTP/YAG, which had interlocks that were simply digital lines, the HPS has a fairly complex system of computers inside which manage security and interlocks.</li> <li>At least two other people in the community owned one of these lasers, but neither had been able to defeat the interlocks and turn on the laser.</li> </ol></p>
+
+<p>We figured that it was worth a shot nevertheless, after all, the most important part was the laser head, and interlocks or not a 120W head for $1800 was not bad. Also, how strong could the security be, anyway?</p>
+
+<p><b>One week later...</b></p>
+
+<p> The laser finally showed up, and the first thing to do, of course, was to pull off the covers and take a look at the innards. Peter and I had been both expecting gain modules side-pumped by a few hundred watts of diodes in the form of a couple dozen bars, such as in the Coherent Avia:</p>
+
+
+
+<p>mmm donuts</p>
+<p>Instead, we found this:</p>
+
+<img class="bordered" src="images/2013-03-09_23-55-10_82.jpg" alt=""></a>
+<p>Evidently, Laserscope had chosen to use modern high-density microchannel modules and some sort of end-pumping scheme, the latter of which we didn't know was possible (uneven absorption down the length of the rod in high-power applications leads to thermal failures, and short rods neither have enough thermal dissipation nor gain to produce the necessary power). We later found <a href="//www.google.com/patents/US7995638.pdf" target="_blank">a patent</a> which documents the entire scheme.</p>
+
+<p>The diode stack had micro-lenses on each bar, and a train of collimating optics consisting of some lenses and what appeared to be a lens duct focused the stack's output onto the end of the ~10mm YAG rod.</p>
+
+<a href="images/diodes_full.jpg"><img class="bordered" src="images/diodes.jpg" alt=""></a>
+<p>The laser also had a diode driver made by Vuemetrix and a Lytron recirculating chiller.</p>
+
+<a href="images/diodedriver_full.jpg"><img class="bordered" src="images/diodedriver.jpg" alt=""></a>
+<a href="images/chiller_full.jpg"><img class="bordered" src="images/chiller.jpg" alt=""></a>
+<p>And last but not least, a cavity shot (note we had not gotten any power out at this point; this photo is merely illustrative since it shows the beam path nicely).</p>
+
+<a href="images/cavity_full.jpg"><img class="bordered" src="images/cavity.jpg" alt=""></a>
+</body>
+</html>

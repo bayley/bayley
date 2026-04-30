@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>So I decided to build a scooter...</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>So I decided to build a scooter...</h1>
+<p class="date">Sunday, March 25, 2012</p>
+
+<p>...and of course, it has bricks on it. Behold, the monstrosity that is BrickScooter:</p>
+
+<p>><p class="caption">Rear Shot</p>></p>
+
+<p><a href="images/GEDC0537_full.JPG"><img class="bordered" src="images/GEDC0537.JPG" alt=""></a>><p class="caption">Full View</p>></p>
+
+<p><a href="images/GEDC0539_full.JPG"><img class="bordered" src="images/GEDC0539.JPG" alt=""></a>><p class="caption">Oh Hai, Bricks!</p>></p>
+
+<p><a href="images/GEDC0540_full.JPG"><img class="bordered" src="images/GEDC0540.JPG" alt=""></a>><p class="caption">Water cooling</p>>It's not finished yet (I have to hook up the drivetrain and, more importantly, build all the control electronics for the motor controller), but at least it's beginning to take shape. The structural bits are made of machined aluminum plate, and the front fork is a stock Razor A3 steering column assembly (complete with stock wheel!).&nbsp;Motor is a Turnigy TR80-100-B motor, nominally rated for 6500W@130A, but actually good for quite a bit less in vehicle duty.</p>
+
+<p>The bricks are mystery Semikron MOSFET modules. Because they were a custom run for GE, they have no public datasheets. Empirical testing says they are 110V, 2 mOhm, and given the usual brick dissipation of 1KW this puts them at 300A.</p>
+
+<p>Why does it exist? I haven't a clue. I suppose motor controllers and scooters are very popular at <a href="http://miters.mit.edu/">MITERS</a>, where I spend much of my time. And I like high power stuff, and bricks, and designing nice controllers for things (I'm intending for this to have sinusoidal output and current control).</p>
+
+<p>Also, I fully intend to win the <a href="http://ocw.mit.edu/courses/mechanical-engineering/2-007-design-and-manufacturing-i-spring-2009/">2.007</a> drag race with this thing. A hundred amps and a full Melon should be hard to beat if I can get the mechanical stuff right.</p>
+</body>
+</html>

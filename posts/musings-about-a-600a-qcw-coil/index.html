@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Musings about a 600A QCW coil</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Musings about a 600A QCW coil</h1>
+<p class="date">Saturday, December 31, 2011</p>
+
+<p>Stuck at home thinking about things at 6 in the morning =&gt; Terrible Things... Goodchild's and Ward's coils both run at about 300 KHz, and neither pushes over 200A of primary current. 200A is real wimpy for a DRSSTC! QCW's are apparently forced to run at high frequencies - the long, sword-like sparks fail to appear when the resonant frequency is &lt; 300 KHz. No brick will do 300 KHz happily, so we're limited to minibricks and the like, which can't cope with more than a couple hundred amps. Ideally, we'd like to push more amps; it gives us more room to play with (and one of my goals with this project was to figure out whether the bus-voltage ramping trick scales well with coil size and primary current). &nbsp;We'd also like to not use minibricks - as gorgeous as they are, $25 a die for the exact same silicon found in a $4 IGBT is not really sane or affordable. Well, it turns out Fairchild is pushing a&nbsp;<a href="http://www.fairchildsemi.com/pf/FG/FGH40N60SMD.html" target="_blank">new IGBT</a>. It's essentially the beloved 40N60A4D, only twice as fast and significantly cheaper (only $2.40 from Arrow!). It can't handle as much current as a minibrick can (a bit of staring at the transient thermal impedance charts tells us that if we can hold the case at 25C [via water-cooling or some other means] we should be able to push 120A for 10 mS), but a trick pioneered by Steve Ward's "<a href="http://www.flickr.com/photos/38438611@N02/sets/72157627420521564/" target="_blank">Gigantor</a>" coil helps us here - instead of paralleling multiple devices per leg, we can instead use multiple single H-bridges, synchronized to the same secondary, to drive the resonator. &nbsp;Five bridges gives us 600A to play with, and for only $50. Even nicer, we can hope that if and when it goes bang, it only takes out one bridge instead of all six. Finally, a trick used by Steve Conner's <a href="http://scopeboy.com/tesla/index.html" target="_blank">OLTC II</a> lets us conveniently connect the coil to the bus modulator - 10 &nbsp;parallel coax cables will carry 1000+ pulsed amps without adding very much stray inductance.</p>
+</body>
+</html>

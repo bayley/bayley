@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turning Used Car Parts into Silly Vehicles Part 4: BREMSTHESIS 2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Turning Used Car Parts into Silly Vehicles Part 4: BREMSTHESIS 2</h1>
+<p class="date">Friday, May 22, 2015</p>
+
+<p>(the nonsense name comes from <a href="http://nkirkby.scripts.mit.edu/nk/brems-chopper/" target="_blank">Bremschopper</a>&nbsp;and the fact that some or all of this project is involved in Nick's bachelor's thesis)</p>
+
+<p>So previously we had gotten field-oriented control more or less working - the next step was to get it reasonably stable, thereby reducing the number of firmware-induced injuries during vehicle testing and the number of dollars spent on replacement bricks.</p>
+
+<p><b>What is FOC?</b></p>
+<p>FOC (Field-Oriented Control) is a real fancy name for some operations to make current control on a motor better and easier. In FOC, the rapidly changing phase currents, which are assumed to be sinusoidal, are manipulated to extract the phase and amplitude of the currents. Because these are slowly-changing values (they should change at the same rate as the external torque commands to the controller), they are much easier to manage than directly controlling the phase currents. Furthermore, the phase and amplitude of the currents are directly related to the torque and speed of the motor, which allows for additional controller tricks.</p>
+
+<p><b>Loop Tweaking</b></p>
+<p>The loop worked alright, but under heavy load there were strange clunking noises which happened at around 6Hz, as the plot below shows</p>
+
+<a href="images/image001_full.png"><img class="bordered" src="images/image001.png"></a>
+
+<p>There wasn't anything evident in the firmware that was running at 6Hz...</p>
+
+<p>Turns out the clunking was happening due to internal overcurrent shutdown on the brick, which brought up the question why the internal overcurrent cutoff was tripping on our fairly low current set point. Then we remembered the current sensors weren't actually calibrated in the firmware...turns out they were off by a factor of 7 or so.</p>
+
+<p>With the gross miscalibration taken care of the next step was to improve the loop response to allow for higher set points before transients caused the overcurrent protection to trip. Adding some manual low-passing on the throttle and dropping the gains by a factor of 100 or so more or less seemed to fix it (the former is probably equivalent to the latter but as the gains were quite low I was concerned about precision issues with the single-precision floats we were using for the math).</p>
+
+<p><b>More Volts</b></p>
+<p>The controller seemed to work at 300A - sadly performance of the vehicle was quite poor in the torque department. We checked our math, and discovered our gearing was off by a factor of 3 or so. One new sprocket later...</p>
+
+<p><a href="images/Untitled_full.png"><img class="bordered" src="images/Untitled.png"></a>><p class="caption">Such waterjet wow</p>></p>
+
+<p>...we decided it was time to for more volts. We soldered up a horrifying 120S3P pack:</p>
+
+<p><a href="images/DSC_1886_full.JPG"><img class="bordered" src="images/DSC_1886.JPG" alt=""></a>><p class="caption">Buttery</p>>and installed it, upon which we were greeted with a whole slew of random overcurrent shutdowns on the road. Dropping the gains helped (3x the bus voltage made the gains effectively 3x higher) but not that much. A little further investigation led to the conclusion that the shutdowns only happened at high mechanical RPM, so it was time for another round of debugging.</p>
+
+<p><b>One Last (?) Bug</b></p>
+
+<p> There were a whole bunch of reasons why the controller could be failing: loop instability, electrical noise, outright errors in the code, some latent hardware issue that we had yet to think of, etc.</p>
+
+<p>First we ruled out loop instability: the output of the loop (green below) was more or less pristine:</p>
+
+<a href="images/Untitled_full.png"><img class="bordered" src="images/Untitled.png" alt=""></a>
+
+<p>We ran some tests with different gains and such to try to get an idea of what was going on, but none of those proved to be too productive. Then we had the bright idea to remove the back wheel for some high-speed, no-load testing, upon which it was immediately revealed that the controller wasn't capable of spinning the motor past a few thousand RPM period, regardless of the load.</p>
+
+<p>This pointed to a phase issue - any phase offset in the sensors would show up as phase offset in the motor position, which would cause all the assumptions of FOC to be violated and make the actual phase current go way up. Because the analog hall sensors had output amplifiers with a 17KHz -3dB point, it was reasonable to assume that the phase lag of the amplifier was nonzero even at a couple KHz.&nbsp;</p>
+
+<p>And indeed, tweaking the phase seemed to improve the situation, but I'll leave the excellent results of that for the next post...</p>
+
+
+
+</body>
+</html>

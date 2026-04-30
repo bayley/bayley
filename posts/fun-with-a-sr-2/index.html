@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun with a SR-2</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Fun with a SR-2</h1>
+<p class="date">Wednesday, February 29, 2012</p>
+
+<p>As with many of my shenanigans, this one started with "I found these processors on Ebay'', and became an interesting adventure. Actually, this one started with "I found this motherboard on Ebay", an Intel S5520UR to be exact. Unfortunately, the motherboard was either dead or lacked the appropriate microcode for the D0 ES CPU's I had, because it got stuck in a boot loop and refused to POST.><p class="caption">Version 1, featuring a derpy Intel board</p>>After more staring at Ebay searching for a better motherboard, I gave in to my dark desires and ordered an EVGA SR-2, the undisputed god of enthusiast boards.</p>
+
+<p><a href="images/GEDC0517_full.JPG"><img class="bordered" src="images/GEDC0517.JPG" alt=""></a>><p class="caption">Big box, little box...yes, I'm an EVGA fanboy</p>>The SR-2 is the spiritual successor to such greats as <a href="http://en.wikipedia.org/wiki/Intel_Skulltrail" target="_blank">Skulltrail</a> (Intel's OC'able dual-socket 771 board), the <a href="http://www.tomshardware.com/reviews/brute-force-quad-cores,1371-6.html" target="_blank">Asus L1N64-SLI WS</a> (the only implementation of the AMD 4x4 "Quadfather" platform), the <a href="http://www.anandtech.com/show/1139" target="_blank">Asus PC-DL</a> (somewhat overclockable dual P4 Xeon board), and the <a href="http://en.wikipedia.org/wiki/ABIT_BP6" target="_blank">Abit BP6</a> (OC'able dual Celeron motherboard from the late 90's). With the possible exception of the BP6, all of the above boards had their issues - Skulltrail was unholy expensive and needed hot-running FB-DIMMs, Quadfather was slower than a single Core 2 Quad, and the PC-DL was plagued with overclocking bugs. The SR-2 is, in my opinion and that of many review sites, a perfect combination of implementation and timing. Unlike its predecessor Skulltrail, the SR-2 was released at a time when multithreaded software was already commonplace. The SR-2 also runs on Intel's first well-balanced multiprocessor platform - Nehalem eliminated the FSB bottleneck present in the Core-architecture Xeon platform.</p>
+
+<p>You can read more about the SR-2&nbsp;<a href="http://www.bit-tech.net/hardware/motherboards/2010/08/17/evga-classified-sr-2-review/1" target="_blank">here</a>. Guru3D documents an excellent benching run&nbsp;<a href="http://www.guru3d.com/article/evga-classified-sr2-review/" target="_blank">here</a>, and it is (as of this writing) available from EVGA <a href="http://www.evga.com/products/prodlist.asp?switch=5&amp;MBSeries=All+Motherboards" target="_blank">new for $550</a>&nbsp;or from <a href="http://www.evga.com/products/prodlist.asp?switch=20" target="_blank">B-Stock</a>&nbsp;for $400.</p>
+
+<p>Assembly and first boot was uneventful; CPU-Z showed a load speed of 3.06 GHz on the pair of Xeon X5560 processors I had installed, thanks to EVGA's out-of-spec implementation of Turbo Boost which could hold the turbo multi under full load on all four cores.</p>
+
+<p><a href="images/GEDC0525_full.JPG"><img class="bordered" src="images/GEDC0525.JPG" alt=""></a>><p class="caption">Boxen are sexier when naked</p>>First attempt at overclocking was at 180 BCLK, 1.375 Vcore, 1.35 Vtt. This resulted in a system that crashed after about 2 minutes of stress-testing under LinX. Fortunately, further inspection revealed that Vdroop was dropping Vcore down to about 1.30V, enough to destabilize the processors. Turning off Vdroop let the system pass several hours of LinX on the "all memory" setting.</p>
+
+<p>Sadly, the overclock caused anywhere from 2 GB to 10 GB of RAM to disappear. Both Windows and the BIOS failed to detect it. This is not unheard of - Core i7 systems have been known to drop channels of memory, often due to a mis-seated heatsink or a bent pin. Reseating the heatsink didn't help, and neither did loosening the timings (I had my 9-9-9-24 DDR3-1333 running at 11-11-11-27 DDR3-1066 and it still vanished). Upping Vtt to dangerous levels (1.55V) didn't help either.</p>
+
+<p>I eventually gave up, chucked the awful OCZ Gold DDR3-1333 I had (it was only $3.50 a GB from Directron), and ordered 24 GB of G.Skill DDR3-1600 from Newegg. This mostly cured the problems - the system still drops a channel once every few reboots, but it was stable when it did detect the memory.</p>
+
+<p>Or was it? After about 3 days of running Folding@Home -bigadv, I got a BSOD. Upping Vtt a little helped, but it still crashes around once a week, usually when ambient temps are high. The SR2 currently folds 24/7 at 1.41875 Vcore, 1.425 Vtt, 1.4V ICH, and 11-11-11-28 timings on the memory. Temperatures are in the mid 30's idle, mid 70's load. The RAM itself is actually good for quite a bit more, but the memory controllers can't handle it.</p>
+
+<p>And finally, the obligatory screenshot:</p>
+
+<p><a href="images/screenie_full.png"><img class="bordered" src="images/screenie.png" alt=""></a>><p class="caption">Why hello there, Taylor Swift</p>>The board is benchmark-stable at higher BCLK's and voltages - in fact, it holds the<a href="http://hwbot.org/submission/2258832_clare_wprime_1024m_2x_xeon_x5560_88sec_533ms" target="_blank"> #3 on the 8-CPU wPrime benchmark</a> at 4357 MHz.</p>
+
+</body>
+</html>

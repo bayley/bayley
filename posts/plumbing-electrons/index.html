@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumbing Electrons</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Plumbing Electrons</h1>
+<p class="date">Tuesday, August 8, 2017</p>
+
+<p><i>"Wiring is like plumbing, but for electrons"</i></p>
+
+<p><i>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; -me, 2017</i></p>
+<p>One of the things I've come to dread in any project is wiring. This particular wiring job is by no means stellar, but works well enough to be worth writing about.</p>
+
+<p>Starting at the front:</p>
+
+<a href="images/DSC02388_full.JPG"><img class="bordered" src="images/DSC02388.JPG"></a>
+
+<p>The steering wheel controls consist of an e-stop and a key switch. The e-stop is wired in series with the&nbsp;+12V line going to the logic and by extension, the 12V supply for the internal gate drives on the power module. Hitting the e-stop shuts down the microcontroller and gate drive, which safely floats the inverter phases.</p>
+
+<p>The key is wired in series with the 12V going to the contactor control line - contactor power does not go through the e-stop. As interrupting high DC link currents damages the contactor, this switch is intended to act as a last line of defense in case the inverter has failed short or otherwise stopped responding to gate drive. In normal fault situations (throttle failure, firmware error) the e-stop suffices.</p>
+
+<p>From the steering wheel, two runs of McMaster&nbsp;<a href="https://www.mcmaster.com/mv1502131667/#8082k37/=18uvwot">8082K37</a>&nbsp;shielded cable connect the switches to a power distribution board...</p>
+
+<a href="images/DSC02400_full.JPG"><img class="bordered" src="images/DSC02400.JPG"></a>
+
+<p>...which I swear is the only reason the go-kart thinks about working at all. The sketchy CNC'ed board replaces what would be an even sketchier mass of wire junctions.</p>
+
+<p>The HV contactor is a <a href="http://www.rec-bms.com/datasheet/Technical_datasheet_Kilovac.pdf">Kilovac Csonka EV200</a>:</p>
+
+<a href="images/DSC02404_full.JPG"><img class="bordered" src="images/DSC02404.JPG"></a>
+
+<p>The datasheet claims it is rated for dozens of interruptions at 500+A but I don't believe it. The precharge resistor is bolted directly across the contactor, which has the benefit of precharging the DC link capacitor whenever the HV connector is plugged in, and the downside of slowly draining the traction pack should the HV connector be left unplugged.</p>
+
+<p>The motors are wired to the inverter via <a href="https://www.amazon.com/10-Gauge-Silicone-Wire-Feet/dp/B007DMW3IU/ref=sr_1_3?ie=UTF8&amp;qid=1502242410&amp;sr=8-3&amp;keywords=silicone+wire+10awg">10AWG silicone wire</a>&nbsp;stuffed inside a copper braid finger-trap shield:</p>
+
+<a href="images/DSC02413_full.JPG"><img class="bordered" src="images/DSC02413.JPG"></a>
+
+<p>I am not convinced the shield is doing much (it isn't terminated on either end, and terminating it didn't seem to affect noise), but keeping the phase leads in as small of a bundle as possible is important for reducing radiated noise.The shield is sealed to the wire bundle with <a href="http://multimedia.3m.com/mws/media/23026O/3mtm-heat-shrink-tubing-eps-300.pdf">3M EPS-300 adhesive backed heatshrink</a>, which upon heating forms a tough, watertight seal glued to the shield and wires.</p>
+
+<p>Moving back to the inverter:</p>
+
+<a href="images/DSC02391_full.JPG"><img class="bordered" src="images/DSC02391.JPG"></a>
+
+<p>The phase lead bundles are attached to the bus capacitor tabs by zip-ties. As much of the exposed bus bar as possible is covered in liquid electrical tape to reduce the chance of inverter-induced incidents.</p>
+
+<p>The capacitor itself is mounted via standoffs and slotted tabs to the inverter block:</p>
+
+<a href="images/DSC02427_full.JPG"><img class="bordered" src="images/DSC02427.JPG"></a>
+
+<p>The image above also shows the power module control cable, which is cut short and terminated in a DB-15 connector, then run through a 20" commercial shielded DB-15 cable to the logic board:</p>
+
+<a href="images/DSC02410_full.JPG"><img class="bordered" src="images/DSC02410.JPG"></a>
+
+<p>The Phoenix Contact cable was irritatingly expensive (~$50 on eBay), but it was rather difficult to find good shielded 15-wire cable.</p>
+
+<p>Finally, the throttle is actuated through a bowden cable attached to the original go-kart throttle pedal (which operated a mechanical throttle on a carbureted engine). The throttle sensor is a <a href="https://www.amazon.com/ACDelco-25912943-Original-Equipment-Position/dp/B0049HMQMA/ref=sr_1_2?ie=UTF8&amp;qid=1502244356&amp;sr=8-2&amp;keywords=brake+position+sensor">GM brake position sensor</a>:</p>
+
+<a href="images/DSC02389_full.JPG"><img class="bordered" src="images/DSC02389.JPG"></a>
+
+<p>The bowden cable is crimped to a standard copper ring terminal; please don't do this for an actual brake! It is only acceptable here because a cable failure causes the throttle to return to an off-position.</p>
+
+</body>
+</html>

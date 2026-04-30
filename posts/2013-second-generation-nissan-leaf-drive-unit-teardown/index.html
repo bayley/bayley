@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2013 (Second Generation) Nissan Leaf Drive Unit Teardown</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>2013 (Second Generation) Nissan Leaf Drive Unit Teardown</h1>
+<p class="date">Sunday, October 1, 2017</p>
+
+<p>We recently came across a Nissan Leaf drive unit:</p>
+
+<p><a href="images/DSC03690_full.JPG"><img class="bordered" src="images/DSC03690.JPG"></a>><p class="caption">Not shown: CHAdeMO charger blob</p>>and of course had to look inside.</p>
+
+<p>First, some outside dimensions for reference:</p>
+
+<a href="images/DSC03688_full.JPG"><img class="bordered" src="images/DSC03688.JPG"></a>
+
+<a href="images/DSC03691_full.JPG"><img class="bordered" src="images/DSC03691.JPG"></a>
+
+<p>The drive unit is highly integrated; for example, the motor phase connections are short busbars:</p>
+
+<a href="images/DSC03692_full.JPG"><img class="bordered" src="images/DSC03692.JPG"></a>
+
+<a href="images/DSC03695_full.JPG"><img class="bordered" src="images/DSC03695.JPG"></a>
+
+<p>Removing the dozen-odd screws and the three terminal screws allows us to separate the inverter from the motor...</p>
+
+<a href="images/DSC03710_full.JPG"><img class="bordered" src="images/DSC03710.JPG"></a>
+
+<p>...resulting in a very strange-looking U-shaped motor.</p>
+
+<p>Pulling the next dozen bolts holding the differential and gearbox to the motor separates the gearbox from the motor:</p>
+
+<a href="images/DSC03711_full.JPG"><img class="bordered" src="images/DSC03711.JPG"></a>
+
+<a href="images/DSC03709_full.JPG"><img class="bordered" src="images/DSC03709.JPG"></a>
+
+<p>A few more shots of the motor:</p>
+
+<a href="images/DSC03712_full.JPG"><img class="bordered" src="images/DSC03712.JPG"></a>
+
+<a href="images/DSC03713_full.JPG"><img class="bordered" src="images/DSC03713.JPG"></a>
+
+<a href="images/DSC03719_full.JPG"><img class="bordered" src="images/DSC03719.JPG"></a>
+
+<p>The natural next step was to look inside the gearbox...</p>
+
+<a href="images/DSC03720_full.JPG"><img class="bordered" src="images/DSC03720.JPG"></a>
+
+<p>...which unfortunately meant draining a liter of suspicious red Nissan Leaf fluid out first.</p>
+
+<p>After that, it was simple enough to remove yet another dozen screws and split the gearbox housing:</p>
+
+<a href="images/DSC03722_full.JPG"><img class="bordered" src="images/DSC03722.JPG"></a>
+
+<p>Nothing much to see here, standard single stage helical gear going into an open differential. More pictures:</p>
+
+<a href="images/DSC03729_full.JPG"><img class="bordered" src="images/DSC03729.JPG"></a>
+
+<a href="images/DSC03732_full.JPG"><img class="bordered" src="images/DSC03732.JPG"></a>
+
+<a href="images/DSC03680_full.JPG"><img class="bordered" src="images/DSC03680.JPG"></a>
+
+<p>Overall reduction is a little over 8:1.</p>
+
+<p>Next we look inside the inverter. First, a quick look at the waterblock channels:</p>
+
+<a href="images/DSC03744_full.JPG"><img class="bordered" src="images/DSC03744.JPG"></a>
+
+<p>Nothing to see here, standard cast channels.</p>
+
+<p>Cracking the power electronics enclosure open required breaking through a lot of RTV sealant...</p>
+
+<a href="images/DSC03765_full.JPG"><img class="bordered" src="images/DSC03765.JPG"></a>
+
+<p>...revealing the gorgeous (and never-before-seen!) innards:</p>
+
+<a href="images/DSC03746_full.JPG"><img class="bordered" src="images/DSC03746.JPG"></a>
+
+<p>The inverter is much less dense than we had anticipated; the IGBT's have their own module (rather than being brazed straight to the waterblock), and there is a lot of empty space over the PM.</p>
+
+<a href="images/DSC03749_full.JPG"><img class="bordered" src="images/DSC03749.JPG"></a>
+
+<p>Controller is unfortunately based around a datasheet-less Renesas microcontroller, as are all Japanese automotive electronics.</p>
+
+<p>Capacitor is 1088uF, 600V, SH film:</p>
+
+<a href="images/DSC03771_full.JPG"><img class="bordered" src="images/DSC03771.JPG"></a>
+
+<p>And a lot smaller than the one inside the 2nd-gen Prius.</p>
+
+<p>Few more shots, including gate drive power supplies:</p>
+
+<a href="images/DSC03763_full.JPG"><img class="bordered" src="images/DSC03763.JPG"></a>
+
+<a href="images/DSC03766_full.JPG"><img class="bordered" src="images/DSC03766.JPG"></a>
+
+<a href="images/DSC03766_full.JPG"><img class="bordered" src="images/DSC03766.JPG" alt=""></a>
+
+<p>Overall, very well integrated with few surprises. I would not even dream of reprogramming this inverter, as dialing in the motor tuning for something this large would be very involved. My one comment is that this motor is probably good for much more than 80KW peak - judging by its size I would venture to say it is a 200KW-class motor.</p>
+</body>
+</html>

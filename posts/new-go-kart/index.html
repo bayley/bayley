@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Go-Kart!</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>New Go-Kart!</h1>
+<p class="date">Monday, August 7, 2017</p>
+
+<a href="images/LMB_9226_full.jpg"><img class="bordered" src="images/LMB_9226.jpg"></a>
+
+<p><b>Firstly, </b>credit where credit is due. This project is a collaboration between myself,&nbsp;<a href="http://build-its-inprogress.blogspot.com/">Ben Katz</a>&nbsp;and <a href="http://topnotchpmth.blogspot.com/">Jared DiCarlo</a>, with assorted contributions from <a href="https://thermodynamicsubwoofer.wordpress.com/">Michael DeTienne</a>, <a href="http://www.nkirkby.net/">Nick Kirkby</a>, and Fred Moore, and moral support from <a href="http://www.austin-b.com/">Austin Brown</a>.</p>
+
+<p>For the past year or so, a bunch of us at <a href="http://miters.mit.edu/">MITERS</a>&nbsp;had been working on a new go-kart, built around a commercial racing kart chassis. The goal was to finally use hybrid car parts in a project which was stable enough to be fun to drive (the <a href="http://isopack.blogspot.com/p/bremsthesis.html">motorcycle</a>&nbsp;was not very pleasant to ride, and the <a href="../bremsproject-season-2-part-1-new-electronics/index.html">battlebot</a>&nbsp;had rather serious technical issues).&nbsp;</p>
+
+<p>It all started with <a href="https://energy.gov/sites/prod/files/2014/03/f10/ape006_burress_2012_p.pdf">this</a>&nbsp;and <a href="https://energy.gov/sites/prod/files/2014/03/f13/ape006_burress_2013_o.pdf">this</a>. ORNL had done some tests on the hybrid starter-generator ('HSG') from the Hyundai Sonata/Kia Optima hybrids. The Sonata uses a unique hybrid system amounting to what is essentially a Honda IMA combined with a GM BAS, the difference being Hyundai's IMA pancake motor is much larger (30KW) and is capable of powering the car for a few miles in full electric mode. After dealing with remounting the rotors and stators from various Prius-derived hybrid transaxles, the HSG seemed like a dream come true - it had a housing, a water jacket, and even mounting feet.</p>
+
+<a href="images/LMB_9239_full.jpg"><img class="bordered" src="images/LMB_9239.jpg"></a>
+
+<p>Locally known as an "altermotter"</p>
+
+<p>The motors are mounted via clamps to the frame and are <a href="../go-kart-plumbing/index.html">watercooled </a>using standard computer watercooling parts. <a href="http://build-its-inprogress.blogspot.com/2017/10/a-brief-introduction-to-big-go-kart-and.html">Power transmission</a> is done via Gates Polychain GT Carbon belts - we had originally used Gates Micro-V belts, but it was impossible to tension the very long outside belt. The Polychain Carbons are truly remarkable; they have about the same power handling capabilities as roller chain of the same width.</p>
+
+<a href="images/LMB_9247_full.jpg"><img class="bordered" src="images/LMB_9247.jpg"></a>
+
+<p> In the back is the big pile of electronics. Instead of an enclosure, the control boards are conformal coated, and the exposed HV busbar is covered in liquid electrical tape. This has done us remarkably well, even on grimy Cambridge roads. Logic is powered by a A123 12v7, which is good for about 4 hours of operation on a single charge (the converters inside the power module draw about an amp at 12V).</p>
+
+<a href="images/LMB_9246_full.jpg"><img class="bordered" src="images/LMB_9246.jpg"></a>
+
+<p>The rear disc brake is a generic 200mm Amazon moped brake. It is made of a terrible alloy that warps and discolors under heavy load, and generally doesn't seem to be suitable for anything. It stops the kart just fine though. In the future, a proper vented disc brake will probably be needed, especially at higher voltages and speeds.</p>
+
+<a href="images/LMB_9241_full.jpg"><img class="bordered" src="images/LMB_9241.jpg"></a>
+
+<p>The traction pack (42s LiPo) is made of 14 <a href="https://www.motionrc.com/products/admiral-pro-4000ah-6s-22-2v-60c-lipo-battery-ec5">Admiral Pro 4000mAh</a>&nbsp;in a 7S2P configuration. The Admiral Pro's have excellent performance when they work, but out of the original 18 we bought three have already failed - two had physically leaky cells and one has severely low capacity. The pack seems to work OK once the bad packs have been weeded out, but a 16% DOA rate is not really OK for what claims to be a premium battery.</p>
+
+<p>The pack is mounted in the front to improve the weight balance of the kart. It compensates for the extra weight the inverter adds to the rear (~8kg); moving the traction pack from the side to the front greatly improved cornering performance, albeit at the additional risk of battery damage in case of an accident.</p>
+
+<a href="images/LMB_9242_full.jpg"><img class="bordered" src="images/LMB_9242.jpg"></a>
+
+<p>The front brakes are built out of moped calipers and some no-name discs we found in a drawer. Making the hubs and mounts was pretty straightforward; however, getting them plumbed in proved to be <a href="../super-plumbing/index.html">quite challenging</a>.</p>
+
+<p>Key specs are:</p>
+
+<ul>
+
+<p><li>Motor: 2x Hyundai Sonata HSG, total 85 ft-lbs (115 Nm) @ 0-2,500 RPM, 40 HP (30 kW) @2,500-10,000 RPM on 160V nominal.</li> <li>Traction pack: 42S 2P lithium polymer, total 168 V peak 8.0Ah.</li> <li>Transmission: 4:1 (80t/20t) 15mm Gates Polychain GT Carbon.</li> <li>Motor controller: custom field-oriented control; control stage: STM32F446RE, power stage: 2nd-gen Prius power module + capacitor.&nbsp;</li> </ul></p>
+
+
+
+<ul>
+
+<p></ul></p>
+
+
+
+<ul>
+
+<p></ul></p>
+
+</body>
+</html>

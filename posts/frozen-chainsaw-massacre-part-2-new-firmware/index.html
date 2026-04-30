@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frozen Chainsaw Massacre Part 2: New firmware</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Frozen Chainsaw Massacre Part 2: New firmware</h1>
+<p class="date">Monday, October 27, 2014</p>
+
+<p>So <a href="../frozen-chainsaw-massacre-ryobi-ry40511-cordless-40v-chainsaw-on-a-scooter/index.html" target="_blank">previously</a>&nbsp;I had briefly mentioned a scooter built out of a brushless chainsaw; remarkably enough, it worked well enough so that we (<a href="http://krazerlasers.com/" target="_blank">Peter </a>and I) decided to write new firmware for the chainsaw to make it behave more like a vehicle and less like a power tool.</p>
+
+<p>The first step was to trace out the schematic for the board. After a couple hours of rooting around the board we came up with this:</p>
+
+<a href="images/chainsaw_full.png"><img class="bordered" src="images/chainsaw.png"></a>
+
+<p>The PNP transistors are BC856B'; the NPN transistors are BC846's. The MOSFETS are Alpha Omega AOT470's - pretty generic 100V 10mOhm FETs with 130nC of gate charge; not high performance by any means but they work.</p>
+
+<p>Next we needed to set up the PWMs and interrupts to get the motor turning. The following snippet of code initializes the timers to do block commutation with high-side PWM:</p>
+
+<p><textarea cols="40" name="textarea" rows="48" wrap="VIRTUAL">//8KHz TIM1_PSCRL = 0x00; TIM1_PSCRH = 0x00; TIM1_ARRH = 0x08; TIM1_ARRL = 0x00;</p>
+
+<p>TIM1_CCR1H = 0x00; TIM1_CCR1L = 0x00;</p>
+
+<p>TIM1_CCR2H = 0x00; TIM1_CCR2L = 0x00;</p>
+
+<p>TIM1_CCR3H = 0x00; TIM1_CCR3L = 0x00;</p>
+
+<p>//set up break register TIM1_BKR = 0x88;</p>
+
+<p>//channel 1 PWM TIM1_CCER1_CC1P = 1; TIM1_CCER1_CC1NP = 1; TIM1_CCER1_CC1E = 1; TIM1_CCER1_CC1NE = 0; TIM1_CCR1H = 0x00; TIM1_CCMR1_OC1M = 0x06;</p>
+
+<p>//channel 2 PWM TIM1_CCER1_CC2P = 1; TIM1_CCER1_CC2NP = 1; TIM1_CCER1_CC2E = 1; TIM1_CCER1_CC2NE = 0; TIM1_CCR2H = 0x00; TIM1_CCMR2_OC2M = 0x06;</p>
+
+<p>//channel 3 PWM TIM1_CCER2_CC3P = 1; TIM1_CCER2_CC3NP = 1; TIM1_CCER2_CC3E = 1; TIM1_CCER2_CC3NE = 0; TIM1_CCR3H = 0x00; TIM1_CCMR3_OC3M = 0x06;</p>
+
+<p>TIM1_DTR = 0x00;</p>
+
+<p>//enable timer1 TIM1_CR1_CEN = 1; </textarea></p>
+
+<p>This configures the high side PWM's to be enabled, and leaves the low side pins free for GPIO use.</p>
+
+<p>The actual commutation is done by the following function, which is called every time the hall sensors change:</p>
+
+<p><textarea cols="80" name="textarea2" rows="19" wrap="VIRTUAL">void interrupt_block(void) { unsigned char hall = (read_hall_A() << 2) + (read_hall_B() << 1) + read_hall_C();</p>
+
+<p>unsigned char uh = ((htable[hall] & 0x04) >> 2); unsigned char vh = ((htable[hall] & 0x02) >> 1); unsigned char wh = ((htable[hall] & 0x01));</p>
+
+<p>unsigned char ul = ((ltable[hall] & 0x04)>> 2); unsigned char vl = ((ltable[hall] & 0x02) >> 1); unsigned char wl = ((ltable[hall] & 0x01));</p>
+
+<p>set_U_block(uh, ul); set_V_block(vh, vl); set_W_block(wh, wl);</p>
+
+<p>motor->last_hall = hall; } </textarea></p>
+
+<p>htable[] and ltable[] are lookup tables for the states of the high and low side FETs in each phase.</p>
+
+<p>This was enough to get the motor turning; the next step was to read the current shunt and add some overcurrent detection. Unfortunately, the current surge during motor startup in open-loop mode was enough to trip even a 300A current limit.</p>
+
+<p>We added a current loop, which ran in a main() to avoid conflicting with commutation:</p>
+
+<p><textarea cols="80" name="textarea2" rows="31" wrap="VIRTUAL">while(1) {</p>
+
+<p>read_adcs();</p>
+
+<p>tmp = motor->throttle * (long) (CURRENT_MAX); unsigned int setpoint = (int) (tmp >> 8);</p>
+
+<p>int error = setpoint - motor->current;</p>
+
+<p>long Inext = I + error; tmp = KP * error + KI * I / KI_S + KD * (last_current - motor->current);</p>
+
+<p>if (tmp < 0) { tmp = 0; } else if (tmp > (long) 245 * 256) { tmp = (long) 245 * 256; } else { I = Inext; }</p>
+
+<p>motor->dtc_all = tmp >> 8;</p>
+
+<p>set_U_dtc(motor->dtc_all); set_V_dtc(motor->dtc_all); set_W_dtc(motor->dtc_all);</p>
+
+<p>last_current = motor->current; last_turning = turning; } </textarea></p>
+
+<p>After dealing with a bunch of minor-but-deadly bugs with the current loop (and in the process killing a couple dozen transistors), the motor seemed to more or less turn smoothly.</p>
+
+<p>Next we added stall protection - the firmware would compute the speed of the motor and limit the duty cycle to 10% if the speed was too low. This inevitably resulted in a few more dead transistors due to integral windup, but worked pretty effectively after the bugs were fixed, giving just enough startup torque to move the scooter without pushing dangerous amounts of phase current.</p>
+
+<p>At this point we were a couple weekends and ~50 dead MOSFETs (and about a hundred little BJT's) into the project and it was getting to be pretty late. We figured that before we plugged it into the battery we should investigate the startup transient of the micrcontroller. This resulted in the removal of a bug that caused a brief shoot-through event on startup (the timer duty cycles and complementary modes were not being initialized before the PWM channels were enabled) and the loss of another bridge.</p>
+
+<p>We couldn't figure out what was up with the damaged bridge - no amount of replacing shorted MOSFETs could restore it to functionality. Eventually we replaced all of the transistors, and it worked again. Lesson learned: zombie-FETs are a thing.</p>
+
+<p>Get the code <a href="https://drive.google.com/file/d/0B6Cxa1yH6GKZMFVsckxzdlA1bGM/view?usp=sharing" target="_blank">here</a>. To flash it, solder a 4-pin header to the "P0" pads on the board and connect a STM8 programmer, notch side in, to the header. You'll also need to configure the option bytes to set the correct alternate functions for the timer pins, which is pretty trivial in ST Visual Programmer. Code tested to work in IAR studio, definitely will not compile in other environments without some tweaking. The default settings (constants.h) set the max current limit to ~25A (controller gets real hot above that) and UVLO to 20V (gate drives brown out below that).</p>
+</body>
+</html>

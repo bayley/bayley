@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feiyu Tech A1000 Gimbal Teardown</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML,Safe" type="text/javascript"></script>
+<style>
+body {
+  font-family: Arial, Tahoma, Helvetica, FreeSans, sans-serif;
+  color: #000000;
+  background-color: #ffffff;
+  max-width: 800px;
+  margin: 2em auto;
+  padding: 0 1em;
+  line-height: 1.6;
+  font-size: 16px;
+}
+h1 { font-size: 22px; font-weight: normal; }
+.date { color: #666666; font-size: 14px; margin-bottom: 1.5em; }
+img.bordered { border: 3px solid #000000; padding: 10px; max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.caption { text-align: center; font-size: 14px; color: #333333; margin-top: 0.5em; }
+a { color: #3d85c6; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.code { background: #f5f8fa; border: solid #5C7B90; border-width: 1px 1px 1px 20px; color: #000000; font: 13px 'Courier New', Courier, monospace; line-height: 16px; margin: 10px 0 10px 10px; min-height: 16px; overflow: auto; padding: 10px; width: 90%; }
+table { margin: 1em auto; }
+td.tr-caption { text-align: center; font-size: 14px; color: #333333; padding-top: 0.5em; }
+
+header { margin-bottom: 1.5em; padding-bottom: 0.5em; border-bottom: 1px solid #cccccc; }
+header a { color: #3d85c6; text-decoration: none; font-size: 14px; }
+header a:hover { text-decoration: underline; }
+
+</style>
+</head>
+<body>
+<header><a href="../../index.html">&larr; Isopack Blog</a></header>
+<h1>Feiyu Tech A1000 Gimbal Teardown</h1>
+<p class="date">Wednesday, January 9, 2019</p>
+
+<p>The Feiyu Tech A1000 is a midsize handheld gimbal for compact cameras and small mirrorless cameras. I recently acquired one and took a look inside, with the ultimate goal of operating the gimbal without the handle, which contains the batteries and some electronics.</p>
+
+<a href="images/stock_a1000_full.jpg"><img class="bordered" src="images/stock_a1000.jpg"></a>
+
+<p>The gimbal consists of a "main unit", which is attached to a handle by the means of a threaded collar. The handle contains the controls for the gimbal, as well as the batteries; it is not possible by default to turn the gimbal on without the handle.</p>
+
+<p>The first task was to disassemble the handle. My hunch was that the handle suppled 7.4V (2S Li-Ion) to the inverters in the main unit, and sent pan and tilt commands via serial to a microcontroller in the main unit that ran the stabilization loop and talked to the inverters and IMU via I2C.</p>
+
+<p>The Feiyu gimbals are remarkably easy to take apart - everything was held together with screws with not a plastic snap in sight. Removing the four Phillips screws from the top of the handle released the connector board:</p>
+
+<a href="images/BEC_9738_full.jpg"><img class="bordered" src="images/BEC_9738.jpg"></a>
+
+<a href="images/BEC_9739_full.jpg"><img class="bordered" src="images/BEC_9739.jpg"></a>
+
+<p>The contacts for the spring-pins on the main unit are just pads on a matte black (!) PCB; the top board is just connectors with no active components.</p>
+
+<p>Removing the four socket cap screws on the side of the handle reveals the bulk of the circuitry:</p>
+
+<a href="images/BEC_9740_full.jpg"><img class="bordered" src="images/BEC_9740.jpg"></a>
+
+<a href="images/BEC_9742_full.jpg"><img class="bordered" src="images/BEC_9742.jpg"></a>
+
+<p>The module is an NRF51822 carrier module...with some sort of bonus wire on it to act as an antenna. Completely not OK - the reason manufacturers use carriers is to avoid having to undergo additional FCC certification, and adding the extra antenna defeats this. The chip below it (next to the USB port) is a Silabs USB to UART bridge. This is a notable difference from the smaller Feiyu gimbals, which put the UART bridge inside the USB adapter and run serial over the physical USB connector.</p>
+
+<a href="images/BEC_9743_full.jpg"><img class="bordered" src="images/BEC_9743.jpg"></a>
+
+<p>The backside isn't too exciting - a buck converter provides power for the electronics on the board (and possibly logic power for the inverters as well). The connectors are all neatly labeled, a nice touch.</p>
+
+<p>Moving on to the inverters (we look inside one motor, but the other three are nearly identical):</p>
+
+<a href="images/BEC_9745_full.jpg"><img class="bordered" src="images/BEC_9745.jpg"></a>
+
+<p>The microprocessor is an STM32F303, an popular choice for gimbals. Two shunts are present - no cost-cutting one-shunt techniques were used here.</p>
+
+<a href="images/BEC_9748_full.jpg"><img class="bordered" src="images/BEC_9748.jpg"></a>
+
+<p>The power stage is an <a href="https://www.monolithicpower.com/pub/media/document/m/p/mp6536_r1.0.pdf">MPS6536 </a>integrated brushless driver IC. The position sensor is not on the board; presumably, it is on the other side of the motor.</p>
+
+<p>The connector board on the main unit reveals something surprising: unpopulated pads for a NRF51822 module are present.</p>
+
+<a href="images/BEC_9749_full.jpg"><img class="bordered" src="images/BEC_9749.jpg"></a>
+
+<p>Presumably at some point during development, a handle-less version was in fact planned, but was aborted before it reached full production.</p>
+
+<p><b>Some further analysis:</b></p>
+<p>The handle does have an microcontroller in it - it is possible but unlikely that the NRF51822 (which contains a Cortex-M0) is used for the stabilization loop. However, the only data lines running up into the main unit carry 115200 baud serial on them; standard async serial is not easily daisy-chained, and very few IMU's speak UART. Most likely, one of the inverter microcontrollers also does stabilization (this is the case on the Feiyu Tech wearable gimbals, which have no handle).</p>
+</body>
+</html>
